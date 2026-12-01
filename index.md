@@ -56,13 +56,13 @@ Drivers available on [dbc](https://columnar.tech/dbc/) from the ADBC Driver Foun
 **Amazon Athena**
 :::{image} _static/driver_icons/color/light_mode/athena.svg
 :class: only-light
-:width: 18px
+:width: 28px
 :align: center
 :alt:
 :::
 :::{image} _static/driver_icons/color/dark_mode/athena.svg
 :class: only-dark
-:width: 18px
+:width: 28px
 :align: center
 :alt:
 :::
