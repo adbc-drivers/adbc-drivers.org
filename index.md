@@ -50,6 +50,25 @@ Drivers available on [dbc](https://columnar.tech/dbc/) from the ADBC Driver Foun
 :gutter: 2
 
 ::::{grid-item-card}
+:link: drivers/athena/index
+:link-type: doc
+:class-body: sd-card-with-icon
+**Amazon Athena**
+:::{image} _static/driver_icons/color/light_mode/athena.svg
+:class: only-light
+:width: 18px
+:align: center
+:alt:
+:::
+:::{image} _static/driver_icons/color/dark_mode/athena.svg
+:class: only-dark
+:width: 18px
+:align: center
+:alt:
+:::
+::::
+
+::::{grid-item-card}
 :link: drivers/redshift/index
 :link-type: doc
 :class-body: sd-card-with-icon
