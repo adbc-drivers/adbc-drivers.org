@@ -15,7 +15,6 @@
 {}
 ---
 
-(driver-athena-v0.1.1)=
 # Amazon Athena
 
 :::{toctree}
