@@ -23,6 +23,7 @@ different languages including Go, Python, R, Rust, and more.
 
 Documentation for the following ADBC Driver Foundry drivers is hosted on this website:
 
+- {doc}`athena/index` {vendor-supported}`athena`
 - {doc}`bigquery/index`
 - {doc}`cassandra/index`
 - {doc}`clickhouse/index` {vendor-supported}`clickhouse`
@@ -50,6 +51,7 @@ Documentation for the following ADBC Driver Foundry drivers is hosted on this we
 :hidden:
 :maxdepth: 1
 
+athena/index.md
 bigquery/index.md
 cassandra/index.md
 clickhouse/index.md

@@ -286,6 +286,11 @@ custom_badge_variants = ["primary", "secondary", "success", "warning", "danger",
 # Keep support descriptions here so headings, versioned docs, and links to
 # externally hosted documentation use the same wording.
 driver_vendor_support_config = {
+    "athena": {
+        "text": "The ADBC driver for Amazon Athena is maintained by AWS.",
+        "link_text": "ADBC driver",
+        "link_url": "https://docs.aws.amazon.com/athena/latest/ug/connect-with-adbc.html",
+    },
     "duckdb": {
         "text": (
             "DuckDB’s ADBC client API is maintained by the core DuckDB team "
@@ -377,6 +382,9 @@ driver_vendor_support_config = {
 # GitHub URLs automatically display an icon (label used for accessibility).
 # Non-GitHub URLs display the label text (defaults to "Link" if not specified).
 driver_header_links_config = {
+    "athena": [
+        {"url": "https://github.com/adbc-drivers/amazon-athena", "label": "GitHub"},
+    ],
     "bigquery": [
         {"url": "https://github.com/adbc-drivers/bigquery", "label": "GitHub"},
     ],
