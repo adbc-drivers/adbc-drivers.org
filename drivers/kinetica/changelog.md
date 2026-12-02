@@ -21,14 +21,7 @@
 
 ### New Features
 
-- Update underlying Rust API to 7.2.5.
-
-### Bug Fixes
-
-- Support fail-back with OAuth.
-- Prevent fail-back from re-enabling auto-discovery.
-- Prevent distributed operations from proceeding before rank URLs have been established.
-- Properly report bulk ingest initialization errors when confirming target table.
+- Update Kinetica Rust API dependency to 7.2.5.
 
 ## v7.2.1 (2026-11-24)
 
