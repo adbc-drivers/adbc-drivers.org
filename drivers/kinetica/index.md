@@ -22,10 +22,11 @@
 :hidden:
 
 Changelog <changelog.md>
+v7.2.2 <v7.2.2.md>
 v7.2.1 <v7.2.1.md>
 :::
 
-[{badge-primary}`Driver Version|7.2.1`](v7.2.1.md "Permalink") {badge-secondary}`Release Date|2026-11-24` {badge-success}`Tested With|Kinetica 7.2`
+[{badge-primary}`Driver Version|7.2.2`](v7.2.2.md "Permalink") {badge-secondary}`Release Date|2026-12-02` {badge-success}`Tested With|Kinetica 7.2`
 
 This driver provides access to [Kinetica][kinetica], a GPU-accelerated
 database for real-time analytics.  It is developed by Kinetica DB, Inc.; the
@@ -1438,6 +1439,12 @@ naming both versions.
 This driver was tested on:
 
 - Kinetica `7.2.3.24.20261101191740`
+
+## Previous Versions
+
+To see documentation for previous versions of this driver, see the following:
+
+- [v7.2.1](./v7.2.1.md)
 
 [^1]: Kinetica returns a DATE computed from constants as a string
 [^2]: Kinetica's dates run from 1000-01-01 to 2900-12-31
