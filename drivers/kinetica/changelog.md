@@ -17,6 +17,19 @@
 
 # Changelog for Kinetica Driver
 
+## v7.2.2 (2026-12-02)
+
+### New Features
+
+- Update underlying Rust API to 7.2.5.
+
+### Bug Fixes
+
+- Support fail-back with OAuth.
+- Prevent fail-back from re-enabling auto-discovery.
+- Prevent distributed operations from proceeding before rank URLs have been established.
+- Properly report bulk ingest initialization errors when confirming target table.
+
 ## v7.2.1 (2026-11-24)
 
 - Initial release
