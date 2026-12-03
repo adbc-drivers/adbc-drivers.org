@@ -10,6 +10,7 @@
 :hidden:
 
 Changelog <changelog.md>
+v1.10.0 <v1.10.0.md>
 v1.9.0 <v1.9.0.md>
 v1.8.1 <v1.8.1.md>
 v1.8.0 <v1.8.0.md>
@@ -23,7 +24,7 @@ v1.1.0 <v1.1.0.md>
 v1.0.0 <v1.0.0.md>
 :::
 
-[{badge-primary}`Driver Version|v1.9.0`](#driver-redshift-v1.9.0 "Permalink") {badge-secondary}`Release Date|2026-11-10` {badge-success}`Tested With|Amazon Redshift aws`
+[{badge-primary}`Driver Version|v1.10.0`](#driver-redshift-v1.10.0 "Permalink") {badge-secondary}`Release Date|2026-12-03` {badge-success}`Tested With|Amazon Redshift aws`
 
 This driver provides access to [Amazon Redshift][redshift]{target="_blank"}
 (commonly referred to as just "Redshift").
@@ -113,89 +114,233 @@ The driver also supports standard PostgreSQL connection strings (e.g., `postgres
 ## Feature & Type Support
 
 <table class="docutils data align-default" style="width: 100%">
-  <colgroup>
-    <col span="1" style="width: 25%;">
-    <col span="1" style="width: 25%;">
-    <col span="1" style="width: 50.0%;">
-  </colgroup>
-  <thead>
-    <tr>
-      <th colspan="2">Feature</th>
-      <th style="text-align: center;">Amazon Redshift</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td colspan="2">Bind Parameters</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td rowspan="8">Bulk Ingestion</td>
-      <td>Create</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td>Append</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td>Create/Append</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td>Replace</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td>Temporary Table</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td>Target Catalog</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td>Target Schema</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td>Non-nullable fields are marked NOT NULL</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td rowspan="4">Catalog (GetObjects)</td>
-      <td>depth=catalogs</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td>depth=db_schemas</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td>depth=tables</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td>depth=columns (all)</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td colspan="2">Get Parameter Schema</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td colspan="2">Get Table Schema</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td colspan="2">Prepared Statements</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td colspan="2">Transactions</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-  </tbody>
+<colgroup>
+<col span="1" style="width: 25%;">
+<col span="1" style="width: 25%;">
+<col span="1" style="width: 50.0%;">
+</colgroup>
+<thead>
+<tr>
+<th colspan="2">Feature</th>
+<th style="text-align: center;">Amazon Redshift</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td colspan="2">
+
+Bind Parameters
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td rowspan="8">
+
+Bulk Ingestion
+
+</td>
+<td>
+
+Create
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td>
+
+Append
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td>
+
+Create/Append
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td>
+
+Replace
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td>
+
+Temporary Table
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td>
+
+Target Catalog
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td>
+
+Target Schema
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td>
+
+Non-nullable fields are marked NOT NULL
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td rowspan="4">
+
+Catalog (GetObjects)
+
+</td>
+<td>
+
+depth=catalogs
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td>
+
+depth=db_schemas
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td>
+
+depth=tables
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td>
+
+depth=columns (all)
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td colspan="2">
+
+Get Parameter Schema
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td colspan="2">
+
+Get Table Schema
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td colspan="2">
+
+Prepared Statements
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td colspan="2">
+
+Transactions
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+</tbody>
 </table>
 
 ### Types
@@ -1152,6 +1297,7 @@ TIMESTAMPTZ
 
 To see documentation for previous versions of this driver, see the following:
 
+- [v1.9.0](./v1.9.0.md)
 - [v1.8.1](./v1.8.1.md)
 - [v1.8.0](./v1.8.0.md)
 - [v1.7.0](./v1.7.0.md)

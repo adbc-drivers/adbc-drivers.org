@@ -17,6 +17,13 @@
 
 # Changelog for Amazon Redshift Driver
 
+## v1.10.0 (2026-12-01)
+
+### New Features
+
+- Add some XDBC metadata in GetInfo
+- Add OID/typmod schema field metadata to result sets
+
 ## v1.9.0 (2026-11-10)
 
 ### New Features
