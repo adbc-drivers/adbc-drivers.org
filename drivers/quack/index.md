@@ -22,13 +22,14 @@
 :hidden:
 
 Changelog <changelog.md>
+v0.1.1 <v0.1.1.md>
 v0.1.0 <v0.1.0.md>
 v0.1.0-alpha.3 <v0.1.0-alpha.3.md>
 v0.1.0-alpha.2 <v0.1.0-alpha.2.md>
 v0.1.0-alpha.1 <v0.1.0-alpha.1.md>
 :::
 
-[{badge-primary}`Driver Version|0.1.0`](#driver-quack-0.1.0 "Permalink") {badge-secondary}`Release Date|2026-10-22` {badge-success}`Tested With|DuckDB Quack 2.0`
+[{badge-primary}`Driver Version|0.1.1`](#driver-quack-0.1.1 "Permalink") {badge-secondary}`Release Date|2026-12-03` {badge-success}`Tested With|DuckDB Quack 2.0`
 
 This driver provides ADBC access to a DuckDB server exposed through the Quack
 remote protocol.
@@ -751,12 +752,13 @@ TIMESTAMP(6) WITH TIME ZONE
 
 This driver was tested on:
 
-- DuckDB Quack `2.0.0`
+- DuckDB Quack `2.0.1`
 
 ## Previous Versions
 
 To see documentation for previous versions of this driver, see the following:
 
+- [v0.1.0](./v0.1.0.md)
 - [v0.1.0-alpha.3](./v0.1.0-alpha.3.md)
 - [v0.1.0-alpha.2](./v0.1.0-alpha.2.md)
 - [v0.1.0-alpha.1](./v0.1.0-alpha.1.md)

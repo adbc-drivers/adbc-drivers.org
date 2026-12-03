@@ -17,6 +17,12 @@
 
 # Changelog for ADBC Driver for Apache DataFusion
 
+## v0.30.0 (2026-12-02)
+
+### New Features
+
+- Update DataFusion to 56
+
 ## v0.29.0 (2026-11-25)
 
 ### New Features
