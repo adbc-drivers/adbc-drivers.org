@@ -82,7 +82,10 @@ def find_release(repo_org: str, repo_name: str, tag: Optional[str]) -> Optional[
     if tag is None:
         result = subprocess.run(
             [
-                "gh", "api", "--paginate", "--slurp",
+                "gh",
+                "api",
+                "--paginate",
+                "--slurp",
                 f"repos/{repo_org}/{repo_name}/releases",
             ],
             capture_output=True,
@@ -565,7 +568,9 @@ def main():
         print("Error: gh CLI is installed but returned an error")
         sys.exit(1)
 
-    print(f"Looking for {release_tag or 'the newest release'} in {repo_org}/{repo_name}...")
+    print(
+        f"Looking for {release_tag or 'the newest release'} in {repo_org}/{repo_name}..."
+    )
 
     # Check if repo exists first
     if not check_repo_exists(repo_org, repo_name):
