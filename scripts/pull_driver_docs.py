@@ -24,9 +24,10 @@ Pre-requisites:
 - gh CLI
 
 Usage:
-    python scripts/pull_driver_docs.py <repo_name> <release_tag>
+    python scripts/pull_driver_docs.py <repo_name> [release_tag]
 
-Example:
+Examples:
+    python scripts/pull_driver_docs.py mysql
     python scripts/pull_driver_docs.py mysql go/v0.5.0
 """
 
@@ -76,9 +77,24 @@ def check_repo_exists(repo_org: str, repo_name: str) -> bool:
         return False
 
 
-def find_release(repo_org: str, repo_name: str, tag: str) -> Optional[dict]:
-    """Find a release by tag. Importantly, includes drafts because we want to be
-    able to preview docs before we publish the release.."""
+def find_release(repo_org: str, repo_name: str, tag: Optional[str]) -> Optional[dict]:
+    """Find a tagged release or the newest visible release, including drafts."""
+    if tag is None:
+        result = subprocess.run(
+            [
+                "gh",
+                "api",
+                "--paginate",
+                "--slurp",
+                f"repos/{repo_org}/{repo_name}/releases",
+            ],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        releases = (release for page in json.loads(result.stdout) for release in page)
+        return max(releases, key=lambda r: (r["created_at"], r["id"]), default=None)
+
     # First try the specific tag
     try:
         release = run_gh_api(f"repos/{repo_org}/{repo_name}/releases/tags/{tag}")
@@ -447,8 +463,10 @@ def update_changelog(
     for i, line in enumerate(lines):
         if line.startswith("# Changelog"):
             insert_index = i + 1
-            # Skip empty lines
-            while insert_index < len(lines) and not lines[insert_index].strip():
+            # Preserve introductory text before the first version heading.
+            while insert_index < len(lines) and not lines[insert_index].startswith(
+                "## "
+            ):
                 insert_index += 1
             break
 
@@ -462,13 +480,11 @@ def update_changelog(
         f"## {version} ({release_date})",
         "",
         "<!-- NOTE: The items below have been automatically extracted from GitHub release body. Consider each item carefully and rewrite or improve any that aren't clear enough. Remove this comment before committing. -->",
-        "",
-        "",
     ]
 
     # Add release body (changelog content), but filter out "Detailed Changelog" section
     if release_body:
-        release_lines = release_body.strip().split("\n")
+        release_lines = release_body.strip("\r\n").split("\n")
         filtered_lines = []
         skip_section = False
 
@@ -489,15 +505,27 @@ def update_changelog(
             # Include line if not in skip section
             if not skip_section:
                 # Strip GitHub PR/issue references like " (#116)" or "(#116)"
+                if line.startswith("## "):
+                    line = "#" + line
                 cleaned_line = re.sub(r"\s*\(#\d+\)", "", line)
                 filtered_lines.append(cleaned_line)
 
-        new_entry.extend(filtered_lines)
+        while filtered_lines and not filtered_lines[-1].strip():
+            filtered_lines.pop()
+        for i, line in enumerate(filtered_lines):
+            if line.strip():
+                new_entry.append("")
+                new_entry.extend(filtered_lines[i:])
+                break
     else:
-        new_entry.append("No changelog provided.")
+        new_entry.extend(["", "No changelog provided."])
 
     # Insert the new entry
-    lines[insert_index:insert_index] = new_entry
+    end_index = insert_index
+    while insert_index > 0 and not lines[insert_index - 1].strip():
+        insert_index -= 1
+    new_entry.append("")
+    lines[insert_index:end_index] = new_entry
 
     changelog_path.write_text("\n".join(lines))
 
@@ -507,7 +535,11 @@ def main():
         description="Sync driver documentation from GitHub releases"
     )
     parser.add_argument("repo_name", help="Repository name (e.g., 'mysql')")
-    parser.add_argument("release_tag", help="Release tag (e.g., 'go/v0.5.0')")
+    parser.add_argument(
+        "release_tag",
+        nargs="?",
+        help="Release tag (defaults to the newest release, including drafts and prereleases)",
+    )
     parser.add_argument(
         "--repo-org",
         default="adbc-drivers",
@@ -520,7 +552,6 @@ def main():
     repo_name = args.repo_name
     driver_name = REPO_TO_DRIVER.get(repo_name, repo_name)
     release_tag = args.release_tag
-    version = extract_version_from_tag(release_tag)
 
     # Check if gh CLI is installed
     try:
@@ -537,7 +568,9 @@ def main():
         print("Error: gh CLI is installed but returned an error")
         sys.exit(1)
 
-    print(f"Looking for release {release_tag} in {repo_org}/{repo_name}...")
+    print(
+        f"Looking for {release_tag or 'the newest release'} in {repo_org}/{repo_name}..."
+    )
 
     # Check if repo exists first
     if not check_repo_exists(repo_org, repo_name):
@@ -545,12 +578,19 @@ def main():
         sys.exit(1)
 
     # Find the release (including drafts)
-    release = find_release(repo_org, repo_name, release_tag)
+    try:
+        release = find_release(repo_org, repo_name, release_tag)
+    except subprocess.CalledProcessError as exc:
+        sys.exit(f"Could not list releases for {repo_org}/{repo_name}: {exc.stderr}")
     if not release:
+        if release_tag is None:
+            sys.exit(f"No visible releases in {repo_org}/{repo_name}")
         print(f"Error: Release {release_tag} not found in repo {repo_org}/{repo_name}")
         sys.exit(1)
 
-    print(f"Found release: {release['name']} (draft: {release.get('draft', False)})")
+    release_tag = release["tag_name"]
+    version = extract_version_from_tag(release_tag)
+    print(f"Found release: {release_tag} (draft: {release.get('draft', False)})")
 
     # Extract release date
     release_date = release["published_at"] or release["created_at"]
