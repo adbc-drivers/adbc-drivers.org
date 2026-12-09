@@ -22,6 +22,7 @@
 :hidden:
 
 Changelog <changelog.md>
+v0.5.0 <v0.5.0.md>
 v0.4.0 <v0.4.0.md>
 v0.3.0 <v0.3.0.md>
 v0.2.0 <v0.2.0.md>
@@ -29,7 +30,7 @@ v0.1.3 <v0.1.3.md>
 v0.1.2 <v0.1.2.md>
 :::
 
-[{badge-primary}`Driver Version|v0.4.0`](#driver-databricks-v0.4.0 "Permalink") {badge-secondary}`Release Date|2026-11-10` {badge-success}`Tested With|Databricks 17`
+[{badge-primary}`Driver Version|v0.5.0`](#driver-databricks-v0.5.0 "Permalink") {badge-secondary}`Release Date|2026-12-08` {badge-success}`Tested With|Databricks 17`
 
 This driver provides access to [Databricks][databricks], a
 cloud-based platform for data analytics.
@@ -130,101 +131,314 @@ Examples:
 ### Authentication Options
 
 `databricks.auth_type`
-: **Values:** `pat`, `oauth-m2m`. **Default:** (empty, inferred from the options that are set)
+: **Values:** `pat`, `oauth-m2m`, `external-browser`, `oidc`, `azure-client-secret`. **Default:** (empty, inferred from the options that are set)
 
   How to authenticate.
 
   - `pat`: personal access token. Requires `databricks.access_token`.
   - `oauth-m2m`: OAuth machine-to-machine. Requires `databricks.oauth.client_id` and `databricks.oauth.client_secret`.
+  - `external-browser`: OAuth user-to-machine (U2M) login through the system browser.[^custom-ca]
+  - `oidc`: OIDC token federation. The ID token is exchanged for a Databricks token. It is read from the file named by `databricks.oidc.token_filepath` if that is set, and otherwise from the `DATABRICKS_OIDC_TOKEN` environment variable (or the variable named by `DATABRICKS_OIDC_TOKEN_ENV`). Requires `databricks.oidc.client_id`.
+  - `azure-client-secret`: Microsoft Entra ID service principal on Azure Databricks. Requires `databricks.azure.client_id`, `databricks.azure.client_secret` and `databricks.azure.tenant_id`.
 
   If not set, the method is inferred: `pat` when `databricks.access_token` is set, `oauth-m2m` when a client ID or secret is set. Setting both an access token and OAuth options without `databricks.auth_type` is an error. If set, options that belong to other methods are ignored.
+
+`databricks.oauth.client_id`
+: **Default:** (empty)
+
+  The OAuth client ID. Required for `oauth-m2m`. For `external-browser`, set it to use your own OAuth app instead of the built-in one.
+
+`databricks.oauth.scopes`
+: **Values:** space- or comma-separated scope names, such as `sql` or `sql offline_access`. **Default:** (empty, requests `all-apis`)
+
+  The scopes `oauth-m2m` and `external-browser` request. For `oauth-m2m`, set it when the service principal is limited to specific scopes and cannot log in to `all-apis`. For `external-browser`, `offline_access` and the cloud's SQL scope are always added.
+
+`databricks.oauth.redirect_url`
+: **Values:** a loopback address with a port, such as `localhost:9000` or `http://localhost:9000/callback`. **Default:** `localhost:8020`
+
+  Where `external-browser` login listens for the redirect. Use it when port 8020 is taken or your OAuth app registers another redirect. The same URL must be registered on the OAuth app.
+
+`databricks.oauth.external_browser.timeout`
+: **Values:** a positive Go duration such as `90s` or `2m`. **Default:** `1m`
+
+  How long `external-browser` login waits for the sign-in to finish before it fails.
+
+`databricks.oidc.client_id`
+: **Default:** (empty)
+
+  The client ID of the Databricks service principal to log in as. Required for `oidc`.
+
+`databricks.oidc.token_filepath`
+: **Default:** (empty, the ID token is read from the environment)
+
+  Path of the file holding the ID token. Used by `oidc`.
+
+`databricks.azure.client_id`
+: **Default:** (empty)
+
+  The application (client) ID of the Entra ID service principal. Required for `azure-client-secret`.
+
+`databricks.azure.client_secret`
+: **Default:** (empty)
+
+  The client secret of the Entra ID service principal. Required for `azure-client-secret`.
+
+`databricks.azure.tenant_id`
+: **Default:** (empty)
+
+  The Entra ID tenant ID. Required for `azure-client-secret`; the driver does not discover it.
+
+### Connection Options
+
+`databricks.user_agent`
+: **Default:** (empty)
+
+  A client name added to the `User-Agent` of the driver's requests. Can also be supplied in a URI as the `userAgentEntry` query parameter.
+
+`databricks.session_param.<name>`
+: **Values:** a string. **Default:** (not set)
+
+  Sets the session parameter `<name>` when the session opens, for example `databricks.session_param.ansi_mode` set to `false`. For URI connections, supply the parameter directly as a query parameter, for example `?ansi_mode=false`, instead of using the prefixed option. Dedicated query tag options take precedence over the corresponding `QUERY_TAGS` session parameter.
+
+### Query Options
+
+`databricks.query.query_tag.<name>`
+: **Values:** a string, which may be empty. **Default:** (not set)
+
+  Sets the query tag `<name>`, for example `databricks.query.query_tag.team`. May be set at the database, connection or statement level, and a tag set at a more specific level overrides one of the same name set at a less specific level. Reading a tag that is not set returns `NOT_FOUND`.
+
+  Names and values may be at most 128 characters, counted in UTF-16 code units. Names must not be empty or contain `,` `:` `-` `/` `=` or `.`. At most 20 tags are allowed. A tag that breaks these limits is rejected with `INVALID_ARGUMENT`. Names starting with `@@` are reserved by Databricks and passed through unchanged.
 
 ## Feature & Type Support
 
 <table class="docutils data align-default" style="width: 100%">
-  <colgroup>
-    <col span="1" style="width: 25%;">
-    <col span="1" style="width: 25%;">
-    <col span="1" style="width: 50.0%;">
-  </colgroup>
-  <thead>
-    <tr>
-      <th colspan="2">Feature</th>
-      <th style="text-align: center;">Databricks</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td colspan="2">Bind Parameters</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td rowspan="8">Bulk Ingestion</td>
-      <td>Create</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td>Append</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td>Create/Append</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td>Replace</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td>Temporary Table</td>
-      <td colspan="1" style="text-align: center;">❌</td>
-    </tr>
-    <tr>
-      <td>Target Catalog</td>
-      <td colspan="1" style="text-align: center;">❌</td>
-    </tr>
-    <tr>
-      <td>Target Schema</td>
-      <td colspan="1" style="text-align: center;">❌</td>
-    </tr>
-    <tr>
-      <td>Non-nullable fields are marked NOT NULL</td>
-      <td colspan="1" style="text-align: center;">❌</td>
-    </tr>
-    <tr>
-      <td rowspan="4">Catalog (GetObjects)</td>
-      <td>depth=catalogs</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td>depth=db_schemas</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td>depth=tables</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td>depth=columns (all)</td>
-      <td colspan="1" style="text-align: center;">❌</td>
-    </tr>
-    <tr>
-      <td colspan="2">Get Parameter Schema</td>
-      <td colspan="1" style="text-align: center;">❌</td>
-    </tr>
-    <tr>
-      <td colspan="2">Get Table Schema</td>
-      <td colspan="1" style="text-align: center;">❌</td>
-    </tr>
-    <tr>
-      <td colspan="2">Prepared Statements</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td colspan="2">Transactions</td>
-      <td colspan="1" style="text-align: center;">❌</td>
-    </tr>
-  </tbody>
+<colgroup>
+<col span="1" style="width: 25%;">
+<col span="1" style="width: 25%;">
+<col span="1" style="width: 50.0%;">
+</colgroup>
+<thead>
+<tr>
+<th colspan="2">Feature</th>
+<th style="text-align: center;">Databricks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td colspan="2">
+
+Bind Parameters
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td rowspan="8">
+
+Bulk Ingestion
+
+</td>
+<td>
+
+Create
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td>
+
+Append
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td>
+
+Create/Append
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td>
+
+Replace
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td>
+
+Temporary Table
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+❌
+
+</td>
+</tr>
+<tr>
+<td>
+
+Target Catalog
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+❌
+
+</td>
+</tr>
+<tr>
+<td>
+
+Target Schema
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+❌
+
+</td>
+</tr>
+<tr>
+<td>
+
+Non-nullable fields are marked NOT NULL
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+❌
+
+</td>
+</tr>
+<tr>
+<td rowspan="4">
+
+Catalog (GetObjects)
+
+</td>
+<td>
+
+depth=catalogs
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td>
+
+depth=db_schemas
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td>
+
+depth=tables
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td>
+
+depth=columns (all)
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+❌
+
+</td>
+</tr>
+<tr>
+<td colspan="2">
+
+Get Parameter Schema
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+❌
+
+</td>
+</tr>
+<tr>
+<td colspan="2">
+
+Get Table Schema
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+❌
+
+</td>
+</tr>
+<tr>
+<td colspan="2">
+
+Prepared Statements
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td colspan="2">
+
+Transactions
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+❌
+
+</td>
+</tr>
+</tbody>
 </table>
 
 ### Types
@@ -859,16 +1073,19 @@ TIMESTAMP
 
 This driver was tested on:
 
-- Databricks `2026.45`
+- Databricks `2026.47`
 
 ## Previous Versions
 
 To see documentation for previous versions of this driver, see the following:
 
+- [v0.4.0](./v0.4.0.md)
 - [v0.3.0](./v0.3.0.md)
 - [v0.2.0](./v0.2.0.md)
 - [v0.1.3](./v0.1.3.md)
 - [v0.1.2](./v0.1.2.md)
+
+[^custom-ca]: On AWS and GCP, `external-browser` does not support a custom CA certificate yet ([#815](https://github.com/adbc-drivers/databricks/issues/815)).
 
 [^1]: Nanosecond timestamps are truncated to microseconds.
 

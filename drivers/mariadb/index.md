@@ -23,10 +23,11 @@
 :hidden:
 
 Changelog <changelog.md>
+v0.2.0 <v0.2.0.md>
 v0.1.6 <v0.1.6.md>
 :::
 
-[{badge-primary}`Driver Version|v0.1.6`](#driver-mariadb-v0.1.6 "Permalink") {badge-secondary}`Release Date|2026-11-10` {badge-success}`Tested With|MariaDB 12.2`
+[{badge-primary}`Driver Version|v0.2.0`](#driver-mariadb-v0.2.0 "Permalink") {badge-secondary}`Release Date|2026-12-08` {badge-success}`Tested With|MariaDB 12.2`
 
 This driver provides access to [MariaDB][mariadb], the free and open-source
 relational database management system.
@@ -109,85 +110,233 @@ Examples:
 ## Feature & Type Support
 
 <table class="docutils data align-default" style="width: 100%">
-  <colgroup>
-    <col span="1" style="width: 25%;">
-    <col span="1" style="width: 25%;">
-    <col span="1" style="width: 50.0%;">
-  </colgroup>
-  <thead>
-    <tr>
-      <th colspan="2">Feature</th>
-      <th style="text-align: center;">MariaDB</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td rowspan="8">Bulk Ingestion</td>
-      <td>Create</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td>Append</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td>Create/Append</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td>Replace</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td>Temporary Table</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td>Target Catalog</td>
-      <td colspan="1" style="text-align: center;">❌</td>
-    </tr>
-    <tr>
-      <td>Target Schema</td>
-      <td colspan="1" style="text-align: center;">❌</td>
-    </tr>
-    <tr>
-      <td>Non-nullable fields are marked NOT NULL</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td rowspan="4">Catalog (GetObjects)</td>
-      <td>depth=catalogs</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td>depth=db_schemas</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td>depth=tables</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td>depth=columns (all)</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td colspan="2">Get Parameter Schema</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td colspan="2">Get Table Schema</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td colspan="2">Prepared Statements</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td colspan="2">Transactions</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-  </tbody>
+<colgroup>
+<col span="1" style="width: 25%;">
+<col span="1" style="width: 25%;">
+<col span="1" style="width: 50.0%;">
+</colgroup>
+<thead>
+<tr>
+<th colspan="2">Feature</th>
+<th style="text-align: center;">MariaDB</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td colspan="2">
+
+Bind Parameters
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td rowspan="8">
+
+Bulk Ingestion
+
+</td>
+<td>
+
+Create
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td>
+
+Append
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td>
+
+Create/Append
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td>
+
+Replace
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td>
+
+Temporary Table
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td>
+
+Target Catalog
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+❌
+
+</td>
+</tr>
+<tr>
+<td>
+
+Target Schema
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+❌
+
+</td>
+</tr>
+<tr>
+<td>
+
+Non-nullable fields are marked NOT NULL
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td rowspan="4">
+
+Catalog (GetObjects)
+
+</td>
+<td>
+
+depth=catalogs
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td>
+
+depth=db_schemas
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td>
+
+depth=tables
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td>
+
+depth=columns (all)
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td colspan="2">
+
+Get Parameter Schema
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td colspan="2">
+
+Get Table Schema
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td colspan="2">
+
+Prepared Statements
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td colspan="2">
+
+Transactions
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+</tbody>
 </table>
 
 ### Types
@@ -195,6 +344,10 @@ Examples:
 #### Database to Arrow
 
 <table class="docutils data align-default" style="width: 100%;">
+<colgroup>
+<col span="1" style="width: 50.0%;">
+<col span="1" style="width: 50.0%;">
+</colgroup>
 <thead>
 <tr>
 <th style="text-align: left; vertical-align: middle;">Database Type</th>
@@ -270,7 +423,7 @@ DATETIME
 </td>
 <td style="text-align: center;">
 
-timestamp[us]
+timestamp[ms], timestamp[s], timestamp[us] ⚠️ [^1]
 
 </td>
 </tr>
@@ -366,7 +519,7 @@ TIMESTAMP
 </td>
 <td style="text-align: center;">
 
-timestamp[us], timestamp[us] (with time zone) ⚠️ [^1]
+timestamp[ms] (with time zone), timestamp[s] (with time zone), timestamp[us], timestamp[us] (with time zone) ⚠️ [^1]
 
 </td>
 </tr>
@@ -400,6 +553,11 @@ string
 #### Arrow to Database
 
 <table class="docutils data align-default" style="width: 100%;">
+<colgroup>
+<col span="1" style="width: 25%;">
+<col span="1" style="width: 37.5%;">
+<col span="1" style="width: 37.5%;">
+</colgroup>
 <thead>
 <tr>
 <th rowspan="3" style="text-align: left; vertical-align: middle;">Arrow Type</th>
@@ -411,7 +569,7 @@ string
 </tr>
 </thead>
 <tbody>
-<tr>
+<tr class="row-with-cell-borders">
 <td style="text-align: left;">
 
 binary
@@ -424,11 +582,11 @@ VARBINARY
 </td>
 <td style="text-align: center;">
 
-BLOB
+LONGBLOB
 
 </td>
 </tr>
-<tr>
+<tr class="row-with-cell-borders">
 <td style="text-align: left;">
 
 binary_view
@@ -441,7 +599,7 @@ VARBINARY
 </td>
 <td style="text-align: center;">
 
-BLOB
+LONGBLOB
 
 </td>
 </tr>
@@ -469,7 +627,7 @@ DATE
 
 </td>
 </tr>
-<tr>
+<tr class="row-with-cell-borders">
 <td style="text-align: left;">
 
 decimal128
@@ -498,7 +656,7 @@ DOUBLE PRECISION
 
 </td>
 </tr>
-<tr>
+<tr class="row-with-cell-borders">
 <td style="text-align: left;">
 
 fixed_size_binary
@@ -515,7 +673,7 @@ BLOB
 
 </td>
 </tr>
-<tr>
+<tr class="row-with-cell-borders">
 <td style="text-align: left;">
 
 float
@@ -532,7 +690,7 @@ FLOAT ⚠️ [^2]
 
 </td>
 </tr>
-<tr>
+<tr class="row-with-cell-borders">
 <td style="text-align: left;">
 
 halffloat
@@ -585,7 +743,7 @@ BIGINT
 
 </td>
 </tr>
-<tr>
+<tr class="row-with-cell-borders">
 <td style="text-align: left;">
 
 large_binary
@@ -602,7 +760,7 @@ LONGBLOB
 
 </td>
 </tr>
-<tr>
+<tr class="row-with-cell-borders">
 <td style="text-align: left;">
 
 large_string
@@ -615,11 +773,11 @@ VARCHAR
 </td>
 <td style="text-align: center;">
 
-TEXT
+LONGTEXT
 
 </td>
 </tr>
-<tr>
+<tr class="row-with-cell-borders">
 <td style="text-align: left;">
 
 string
@@ -632,11 +790,11 @@ VARCHAR
 </td>
 <td style="text-align: center;">
 
-TEXT
+LONGTEXT
 
 </td>
 </tr>
-<tr>
+<tr class="row-with-cell-borders">
 <td style="text-align: left;">
 
 string_view
@@ -649,7 +807,7 @@ VARCHAR
 </td>
 <td style="text-align: center;">
 
-TEXT
+LONGTEXT
 
 </td>
 </tr>
@@ -973,6 +1131,21 @@ with dbapi.connect(
     conn.commit()
 ```
 
+### Query cancellation
+
+`AdbcStatementCancel` (for example `cursor.adbc_cancel()` in Python) stops a
+query started with `ExecuteQuery`, while it runs or while its results are
+being read. The driver sends `KILL QUERY` for the connection's session over a
+separate, short-lived connection. Only the running statement is stopped: the
+ADBC connection, its session state and any open transaction remain usable.
+The interrupted operation fails with ADBC `CANCELLED`.
+
+Cancellation is best-effort. A query that has already sent all of its results
+completes normally, and some functions, such as `SLEEP()`, return early
+instead of failing when interrupted. If `KILL QUERY` cannot be sent, the driver
+falls back to closing the session's network connection, which stops the query
+but leaves the ADBC connection unusable.
+
 ### Object metadata
 
 `GetObjects` exposes MariaDB table metadata through the standard ADBC nested
@@ -1046,6 +1219,12 @@ SELECT * FROM mariadb.main.my_table;
 This driver was tested on:
 
 - MariaDB `12.2.2-MariaDB-ubu2404 (mariadb.org binary distribution)`
+
+## Previous Versions
+
+To see documentation for previous versions of this driver, see the following:
+
+- [v0.1.6](./v0.1.6.md)
 
 [^1]: Return type is inconsistent depending on how the query was written
 [^2]: MariaDB's text protocol rounds FLOAT query results

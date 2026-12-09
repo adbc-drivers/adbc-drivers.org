@@ -17,6 +17,22 @@
 
 # Changelog for Apache Spark Driver
 
+## v0.5.0 (2026-12-09)
+
+### New Features
+
+- Experimental: add method to relay Spark Connect requests
+- Add gRPC error details in error metadata
+- Add option to add arbitrary extra headers on requests
+- Enable TLS by default for Spark Connect
+- Report table types from SHOW TABLE EXTENDED in GetObjects
+
+### Bug Fixes
+
+- Update dependencies to pick up CVE fixes
+- Return an invalid-state error for calls after Close
+- Match GetObjects name filters on the client
+
 ## v0.4.0 (2026-11-10)
 
 ### New Features

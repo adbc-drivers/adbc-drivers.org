@@ -17,6 +17,15 @@
 
 # Changelog for Presto Driver
 
+## v0.1.0-alpha.6 (2026-12-08)
+
+### Bug Fixes
+
+- Update dependencies to pick up CVE fixes
+
+### Documentation Updates
+
+- document connection options
 
 ## v0.1.0-alpha.5 (2026-11-10)
 

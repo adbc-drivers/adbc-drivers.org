@@ -195,6 +195,12 @@ Drivers available on [dbc](https://columnar.tech/dbc/) from the ADBC Driver Foun
 ::::
 
 ::::{grid-item-card}
+:link: drivers/clickzetta/index
+:link-type: doc
+**ClickZetta**
+::::
+
+::::{grid-item-card}
 :link: drivers/databricks/index
 :link-type: doc
 :class-body: sd-card-with-icon

@@ -22,6 +22,7 @@
 :hidden:
 
 Changelog <changelog.md>
+v0.9.0 <v0.9.0.md>
 v0.8.0 <v0.8.0.md>
 v0.7.1 <v0.7.1.md>
 v0.7.0 <v0.7.0.md>
@@ -35,7 +36,7 @@ v0.2.0 <v0.2.0.md>
 v0.1.0 <v0.1.0.md>
 :::
 
-[{badge-primary}`Driver Version|v0.8.0`](#driver-mysql-v0.8.0 "Permalink") {badge-secondary}`Release Date|2026-11-10` {badge-success}`Tested With|MySQL 9.7` {badge-success}`Tested With|Databend 1.2.881`
+[{badge-primary}`Driver Version|v0.9.0`](#driver-mysql-v0.9.0 "Permalink") {badge-secondary}`Release Date|2026-12-08` {badge-success}`Tested With|MySQL 9.7` {badge-success}`Tested With|Databend 1.2.881`
 
 This driver provides access to [MySQL][mysql], a free and
 open-source relational database management system.
@@ -118,107 +119,325 @@ Examples:
 - `user@tcp(127.0.0.1:3306)/mydb`
 - `user:pass@unix(/tmp/mysql.sock)/mydb`
 
+### OpenID Connect Authentication
+
+To authenticate with an OpenID Connect token, set the `mysql.auth.oidc.token` option to the token. The server must support it, such as through the `authentication_openid_connect` plugin in MySQL or `authentication_jwt` users in StarRocks.
+
+```python
+from adbc_driver_manager import dbapi
+
+con = dbapi.connect(
+    driver="mysql",
+    db_kwargs={
+        "uri": "mysql://user@host:3306/mydb?tls=true",
+        "mysql.auth.oidc.token": token,
+    },
+)
+```
+
+- TLS with server verification is required. `tls=skip-verify` and `tls=preferred` are rejected.
+- The server's certificate must be trusted by the system. On Linux, a private CA can be trusted by setting the `SSL_CERT_FILE` environment variable to its certificate file before starting the process.
+- Unix sockets are not supported.
+- If a password is also set, it is ignored.
+- The token is fixed when the database is opened. Once it expires, new connections fail and the database must be reopened with a new token.
+
 ## Feature & Type Support
 
 <table class="docutils data align-default" style="width: 100%">
-  <colgroup>
-    <col span="1" style="width: 25%;">
-    <col span="1" style="width: 25%;">
-    <col span="1" style="width: 25.0%;">
-    <col span="1" style="width: 25.0%;">
-  </colgroup>
-  <thead>
-    <tr>
-      <th colspan="2">Feature</th>
-      <th style="text-align: center;">MySQL</th>
-      <th style="text-align: center;">Databend</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td colspan="2">Bind Parameters</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-      <td colspan="1" style="text-align: center;">❌</td>
-    </tr>
-    <tr>
-      <td rowspan="8">Bulk Ingestion</td>
-      <td>Create</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-      <td colspan="1" style="text-align: center;">❌</td>
-    </tr>
-    <tr>
-      <td>Append</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-      <td colspan="1" style="text-align: center;">❌</td>
-    </tr>
-    <tr>
-      <td>Create/Append</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-      <td colspan="1" style="text-align: center;">❌</td>
-    </tr>
-    <tr>
-      <td>Replace</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-      <td colspan="1" style="text-align: center;">❌</td>
-    </tr>
-    <tr>
-      <td>Temporary Table</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-      <td colspan="1" style="text-align: center;">❌</td>
-    </tr>
-    <tr>
-      <td>Target Catalog</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-      <td colspan="1" style="text-align: center;">❌</td>
-    </tr>
-    <tr>
-      <td>Target Schema</td>
-      <td colspan="2" style="text-align: center;">❌</td>
-    </tr>
-    <tr>
-      <td>Non-nullable fields are marked NOT NULL</td>
-      <td colspan="2" style="text-align: center;">❌</td>
-    </tr>
-    <tr>
-      <td rowspan="4">Catalog (GetObjects)</td>
-      <td>depth=catalogs</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-      <td colspan="1" style="text-align: center;">❌</td>
-    </tr>
-    <tr>
-      <td>depth=db_schemas</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-      <td colspan="1" style="text-align: center;">❌</td>
-    </tr>
-    <tr>
-      <td>depth=tables</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-      <td colspan="1" style="text-align: center;">❌</td>
-    </tr>
-    <tr>
-      <td>depth=columns (all)</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-      <td colspan="1" style="text-align: center;">❌</td>
-    </tr>
-    <tr>
-      <td colspan="2">Get Parameter Schema</td>
-      <td colspan="2" style="text-align: center;">❌</td>
-    </tr>
-    <tr>
-      <td colspan="2">Get Table Schema</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-      <td colspan="1" style="text-align: center;">❌</td>
-    </tr>
-    <tr>
-      <td colspan="2">Prepared Statements</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-      <td colspan="1" style="text-align: center;">❌</td>
-    </tr>
-    <tr>
-      <td colspan="2">Transactions</td>
-      <td colspan="2" style="text-align: center;">✅</td>
-    </tr>
-  </tbody>
+<colgroup>
+<col span="1" style="width: 25%;">
+<col span="1" style="width: 25%;">
+<col span="1" style="width: 25.0%;">
+<col span="1" style="width: 25.0%;">
+</colgroup>
+<thead>
+<tr>
+<th colspan="2">Feature</th>
+<th style="text-align: center;">MySQL</th>
+<th style="text-align: center;">Databend</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td colspan="2">
+
+Bind Parameters
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+❌
+
+</td>
+</tr>
+<tr>
+<td rowspan="8">
+
+Bulk Ingestion
+
+</td>
+<td>
+
+Create
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+❌
+
+</td>
+</tr>
+<tr>
+<td>
+
+Append
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+❌
+
+</td>
+</tr>
+<tr>
+<td>
+
+Create/Append
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+❌
+
+</td>
+</tr>
+<tr>
+<td>
+
+Replace
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+❌
+
+</td>
+</tr>
+<tr>
+<td>
+
+Temporary Table
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+❌
+
+</td>
+</tr>
+<tr>
+<td>
+
+Target Catalog
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+❌
+
+</td>
+</tr>
+<tr>
+<td>
+
+Target Schema
+
+</td>
+<td colspan="2" style="text-align: center;">
+
+❌
+
+</td>
+</tr>
+<tr>
+<td>
+
+Non-nullable fields are marked NOT NULL
+
+</td>
+<td colspan="2" style="text-align: center;">
+
+❌
+
+</td>
+</tr>
+<tr>
+<td rowspan="4">
+
+Catalog (GetObjects)
+
+</td>
+<td>
+
+depth=catalogs
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+❌
+
+</td>
+</tr>
+<tr>
+<td>
+
+depth=db_schemas
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+❌
+
+</td>
+</tr>
+<tr>
+<td>
+
+depth=tables
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+❌
+
+</td>
+</tr>
+<tr>
+<td>
+
+depth=columns (all)
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+❌
+
+</td>
+</tr>
+<tr>
+<td colspan="2">
+
+Get Parameter Schema
+
+</td>
+<td colspan="2" style="text-align: center;">
+
+❌
+
+</td>
+</tr>
+<tr>
+<td colspan="2">
+
+Get Table Schema
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+❌
+
+</td>
+</tr>
+<tr>
+<td colspan="2">
+
+Prepared Statements
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+❌
+
+</td>
+</tr>
+<tr>
+<td colspan="2">
+
+Transactions
+
+</td>
+<td colspan="2" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+</tbody>
 </table>
 
 ### Catalog and Schema Support
@@ -231,18 +450,20 @@ The driver accepts Substrait plans via `AdbcStatementSetSubstraitPlan` by transl
 
 In addition, the following restrictions apply, which a dialect can't express:
 
-- A plan is a `RelRoot` over any combination of `FilterRel`s, `FetchRel`s and `SortRel`s over a `ReadRel` over a `NamedTable`, whose name is either `[table]` (resolved against the current database) or `[database, table]`. The `ReadRel` can't have a projection. Its `best_effort_filter` is applied in full if all of it is supported, and ignored otherwise.
+- A plan is a `RelRoot` over any combination of `FilterRel`s, `FetchRel`s, `SortRel`s and `ProjectRel`s over a `ReadRel` over a `NamedTable`, whose name is either `[table]` (resolved against the current database) or `[database, table]`. The `ReadRel` can't have a projection. Its `best_effort_filter` is applied in full if all of it is supported, and ignored otherwise.
 - A `FetchRel`'s offset and count must be integer literals (or null).
 - Output column names must be unique, ignoring case.
 - Types can't have type variations.
 - Only `boolean`, `i8`, `i16`, `i32`, `i64`, `fp32` and `fp64` (except infinity and NaN), `decimal` and `date` (from 1000-01-01 to 9999-12-31) values can be literals. Null literals can have any supported type.
 - Comparisons are supported for booleans, integers, floating point numbers, decimals, dates and timestamps, and both sides must have the same type, including decimal precision and scale and timestamp precision.
-- Sort keys must have one of the types supported in comparisons. Sorts can't use the `CLUSTERED` direction or a comparison function, and sort keys can't be constant booleans.
+- Sort keys must have one of the types supported in comparisons. Sorts can't use the `CLUSTERED` direction or a comparison function.
 
-The column types and nullability in the `ReadRel`'s `base_schema` are not checked against the table: result types are those MySQL reports for the selected columns, and filters rely on the declared types. Filters compare the values stored in MySQL, which may differ from the declared types:
+Results are those of the generated SQL query, with the types MySQL reports for it, which may differ from the types in the plan. For example, a boolean expression comes back as an integer.
 
-- A `boolean` column is usually a `TINYINT(1)` in MySQL, which can hold values other than 0 and 1. `equal(b, true)` only matches 1, while `is_true(b)` and `not(b)` treat any non-zero value as true.
-- Zero dates (e.g. `0000-00-00`) are compared as dates before any other date, and are never NULL in filters, including with `mysql.query.zero_datetime_behavior=convert_to_null`, which only converts them to NULL in results.
+The column types and nullability in the `ReadRel`'s `base_schema` are not checked against the table, and filters and sorts rely on the declared types. They use the values stored in MySQL, which may differ from the declared types:
+
+- A `boolean` column is usually a `TINYINT(1)` in MySQL, which can hold values other than 0 and 1. In expressions, any non-zero numeric value is true. This is done with a comparison, so filters and sorts on a `boolean` column can't use an index on it.
+- Zero dates (e.g. `0000-00-00`) are compared and sorted as dates before any other date, and are never NULL in filters and sorts, including with `mysql.query.zero_datetime_behavior=convert_to_null`, which only converts them to NULL in results.
 
 ### Types
 
@@ -1231,6 +1452,7 @@ This driver was tested on:
 
 To see documentation for previous versions of this driver, see the following:
 
+- [v0.8.0](./v0.8.0.md)
 - [v0.7.1](./v0.7.1.md)
 - [v0.7.0](./v0.7.0.md)
 - [v0.6.1](./v0.6.1.md)
