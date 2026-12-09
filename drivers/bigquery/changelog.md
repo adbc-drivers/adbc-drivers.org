@@ -17,6 +17,20 @@
 
 # Changelog for BigQuery Driver
 
+## v1.16.0 (2026-12-08)
+
+### New Features
+
+- Align table types with JDBC driver
+- Add some XDBC info in GetInfo
+- Improve GetObjects performance: fetch table metadata concurrently and add options to skip cached query results
+
+### Bug Fixes
+
+- Update dependencies to pick up CVE fixes
+- Don't error if dataset is not found during table listing
+- Fix parameter binding panics, a race in teardown, and release arrow reader on error
+
 ## v1.15.0 (2026-11-10)
 
 ### New Features

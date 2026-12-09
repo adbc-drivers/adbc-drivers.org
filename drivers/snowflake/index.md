@@ -22,6 +22,7 @@
 :hidden:
 
 Changelog <changelog.md>
+v1.17.0 <v1.17.0.md>
 v1.16.0 <v1.16.0.md>
 v1.15.1 <v1.15.1.md>
 v1.15.0 <v1.15.0.md>
@@ -34,7 +35,7 @@ v1.10.1 <v1.10.1.md>
 v1.10.0 <v1.10.0.md>
 :::
 
-[{badge-primary}`Driver Version|v1.16.0`](#driver-snowflake-v1.16.0 "Permalink") {badge-secondary}`Release Date|2026-11-10` {badge-success}`Tested With|Snowflake 10`
+[{badge-primary}`Driver Version|v1.17.0`](#driver-snowflake-v1.17.0 "Permalink") {badge-secondary}`Release Date|2026-12-08` {badge-success}`Tested With|Snowflake 10`
 
 This driver provides access to [Snowflake][snowflake], a cloud-based data warehouse platform.
 
@@ -113,89 +114,233 @@ Examples:
 ## Feature & Type Support
 
 <table class="docutils data align-default" style="width: 100%">
-  <colgroup>
-    <col span="1" style="width: 25%;">
-    <col span="1" style="width: 25%;">
-    <col span="1" style="width: 50.0%;">
-  </colgroup>
-  <thead>
-    <tr>
-      <th colspan="2">Feature</th>
-      <th style="text-align: center;">Snowflake</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td colspan="2">Bind Parameters</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td rowspan="8">Bulk Ingestion</td>
-      <td>Create</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td>Append</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td>Create/Append</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td>Replace</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td>Temporary Table</td>
-      <td colspan="1" style="text-align: center;">❌</td>
-    </tr>
-    <tr>
-      <td>Target Catalog</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td>Target Schema</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td>Non-nullable fields are marked NOT NULL</td>
-      <td colspan="1" style="text-align: center;">❌</td>
-    </tr>
-    <tr>
-      <td rowspan="4">Catalog (GetObjects)</td>
-      <td>depth=catalogs</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td>depth=db_schemas</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td>depth=tables</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td>depth=columns (all)</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td colspan="2">Get Parameter Schema</td>
-      <td colspan="1" style="text-align: center;">❌</td>
-    </tr>
-    <tr>
-      <td colspan="2">Get Table Schema</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td colspan="2">Prepared Statements</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td colspan="2">Transactions</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-  </tbody>
+<colgroup>
+<col span="1" style="width: 25%;">
+<col span="1" style="width: 25%;">
+<col span="1" style="width: 50.0%;">
+</colgroup>
+<thead>
+<tr>
+<th colspan="2">Feature</th>
+<th style="text-align: center;">Snowflake</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td colspan="2">
+
+Bind Parameters
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td rowspan="8">
+
+Bulk Ingestion
+
+</td>
+<td>
+
+Create
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td>
+
+Append
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td>
+
+Create/Append
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td>
+
+Replace
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td>
+
+Temporary Table
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+❌
+
+</td>
+</tr>
+<tr>
+<td>
+
+Target Catalog
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td>
+
+Target Schema
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td>
+
+Non-nullable fields are marked NOT NULL
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+❌
+
+</td>
+</tr>
+<tr>
+<td rowspan="4">
+
+Catalog (GetObjects)
+
+</td>
+<td>
+
+depth=catalogs
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td>
+
+depth=db_schemas
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td>
+
+depth=tables
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td>
+
+depth=columns (all)
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td colspan="2">
+
+Get Parameter Schema
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+❌
+
+</td>
+</tr>
+<tr>
+<td colspan="2">
+
+Get Table Schema
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td colspan="2">
+
+Prepared Statements
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td colspan="2">
+
+Transactions
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+</tbody>
 </table>
 
 ### Types
@@ -1130,16 +1275,17 @@ TIMESTAMP_LTZ(6)
 
   How to authenticate to Snowflake.
 
-  | Auth Method        | Description                                                                                         |
-  |--------------------|-----------------------------------------------------------------------------------------------------|
-  | `auth_snowflake`   | username/password                                                                                   |
-  | `auth_oauth`       | OAuth                                                                                               |
-  | `auth_ext_browser` | use an external browser to access a FED and perform SSO auth                                        |
-  | `auth_okta`        | use a native OKTA URL to perform SSO authentication on Okta                                         |
-  | `auth_jwt`         | use a JWT                                                                                           |
-  | `auth_mfa`         | username/password with MFA                                                                          |
-  | `auth_pat`         | use a programmatic access token                                                                     |
-  | `auth_wif`         | use Workload Identity Federation; must specify `adbc.snowflake.sql.client_option.identity_provider` |
+  | Auth Method                     | Description                                                                                         |
+  |---------------------------------|-----------------------------------------------------------------------------------------------------|
+  | `auth_snowflake`                | username/password                                                                                   |
+  | `auth_oauth`                    | OAuth                                                                                               |
+  | `auth_oauth_authorization_code` | browser-based OAuth authorization code flow; requires `oauth_client_id` and `oauth_client_secret`   |
+  | `auth_ext_browser`              | use an external browser to access a FED and perform SSO auth                                        |
+  | `auth_okta`                     | use a native OKTA URL to perform SSO authentication on Okta                                         |
+  | `auth_jwt`                      | use a JWT                                                                                           |
+  | `auth_mfa`                      | username/password with MFA                                                                          |
+  | `auth_pat`                      | use a programmatic access token                                                                     |
+  | `auth_wif`                      | use Workload Identity Federation; must specify `adbc.snowflake.sql.client_option.identity_provider` |
 
 `adbc.snowflake.sql.client_option.app_name`
 : **Type:** string
@@ -1150,6 +1296,16 @@ TIMESTAMP_LTZ(6)
 : **Type:** string
 
   The auth token to use.
+
+`adbc.snowflake.sql.client_option.oauth_client_id`, `adbc.snowflake.sql.client_option.oauth_client_secret`
+: **Type:** string
+
+  The OAuth client id and secret. Required when `adbc.snowflake.sql.auth_type`
+  is `auth_oauth_authorization_code`. This flow also requires
+  `adbc.snowflake.sql.role` to be set.
+
+  To use Snowflake's built-in "OAuth for local applications" client, set both
+  to `LOCAL_APPLICATION`.
 
 `adbc.snowflake.sql.client_option.cache_mfa_token`
 : **Type:** boolean
@@ -1480,6 +1636,7 @@ TIMESTAMP_LTZ(6)
 
 To see documentation for previous versions of this driver, see the following:
 
+- [v1.16.0](./v1.16.0.md)
 - [v1.15.1](./v1.15.1.md)
 - [v1.15.0](./v1.15.0.md)
 - [v1.14.0](./v1.14.0.md)

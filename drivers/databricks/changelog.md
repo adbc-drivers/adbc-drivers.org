@@ -17,6 +17,32 @@
 
 # Changelog for Databricks Driver
 
+## v0.5.0 (2026-12-08)
+
+### New Features
+
+- Add a redirect URL option to browser login
+- Add client ID and scopes to browser login
+- Add external-browser OAuth login
+- Add some XDBC info in GetInfo
+- Add session parameter options
+- Add user agent option
+- Add the query ID to result metadata
+- Add Azure client secret auth type
+- Add OIDC auth type
+- Add OAuth scopes option
+- Add options to set per-database and per-statement query tags
+
+### Bug Fixes
+
+- Update dependencies to pick up CVE fixes
+- Report a lost session as SQLSTATE 08003
+- Reuse the connection pool
+- Keep the SQLSTATE of connection-level errors
+- Keep the default retries when the retry count is unset
+- Report a failed result stream instead of ending early
+- Annotate result fetch errors with rich metadata
+- Report cancelled and timed-out queries as such
 
 ## v0.4.0 (2026-11-10)
 

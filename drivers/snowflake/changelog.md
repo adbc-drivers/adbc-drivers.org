@@ -17,6 +17,21 @@
 
 # Changelog for ADBC Driver for Snowflake
 
+## v1.17.0 (2026-12-08)
+
+### New Features
+
+- Add some XDBC info in GetInfo
+- Support OAuth for local applications
+
+### Bug Fixes
+
+- Update dependencies to pick up CVE fixes
+
+### Performance Improvements
+
+- Allocate ingest file buffers only for writers with records
+
 ## v1.16.0 (2026-11-10)
 
 ### New Features

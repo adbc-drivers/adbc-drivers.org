@@ -22,6 +22,7 @@
 :hidden:
 
 Changelog <changelog.md>
+v1.16.0 <v1.16.0.md>
 v1.15.0 <v1.15.0.md>
 v1.14.1 <v1.14.1.md>
 v1.14.0 <v1.14.0.md>
@@ -35,7 +36,7 @@ v1.10.0 <v1.10.0.md>
 v1.0.0 <v1.0.0.md>
 :::
 
-[{badge-primary}`Driver Version|v1.15.0`](#driver-bigquery-v1.15.0 "Permalink") {badge-secondary}`Release Date|2026-11-10` {badge-success}`Tested With|BigQuery 1.86.2`
+[{badge-primary}`Driver Version|v1.16.0`](#driver-bigquery-v1.16.0 "Permalink") {badge-secondary}`Release Date|2026-12-08` {badge-success}`Tested With|BigQuery 1.86.4`
 
 This driver provides access to [BigQuery][bigquery], a data warehouse offered by Google Cloud.
 
@@ -128,89 +129,233 @@ Examples:
 ## Feature & Type Support
 
 <table class="docutils data align-default" style="width: 100%">
-  <colgroup>
-    <col span="1" style="width: 25%;">
-    <col span="1" style="width: 25%;">
-    <col span="1" style="width: 50.0%;">
-  </colgroup>
-  <thead>
-    <tr>
-      <th colspan="2">Feature</th>
-      <th style="text-align: center;">BigQuery</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td colspan="2">Bind Parameters</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td rowspan="8">Bulk Ingestion</td>
-      <td>Create</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td>Append</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td>Create/Append</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td>Replace</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td>Temporary Table</td>
-      <td colspan="1" style="text-align: center;">❌</td>
-    </tr>
-    <tr>
-      <td>Target Catalog</td>
-      <td colspan="1" style="text-align: center;">❌</td>
-    </tr>
-    <tr>
-      <td>Target Schema</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td>Non-nullable fields are marked NOT NULL</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td rowspan="4">Catalog (GetObjects)</td>
-      <td>depth=catalogs</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td>depth=db_schemas</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td>depth=tables</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td>depth=columns (all)</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td colspan="2">Get Parameter Schema</td>
-      <td colspan="1" style="text-align: center;">❌</td>
-    </tr>
-    <tr>
-      <td colspan="2">Get Table Schema</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td colspan="2">Prepared Statements</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td colspan="2">Transactions</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-  </tbody>
+<colgroup>
+<col span="1" style="width: 25%;">
+<col span="1" style="width: 25%;">
+<col span="1" style="width: 50.0%;">
+</colgroup>
+<thead>
+<tr>
+<th colspan="2">Feature</th>
+<th style="text-align: center;">BigQuery</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td colspan="2">
+
+Bind Parameters
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td rowspan="8">
+
+Bulk Ingestion
+
+</td>
+<td>
+
+Create
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td>
+
+Append
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td>
+
+Create/Append
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td>
+
+Replace
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td>
+
+Temporary Table
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+❌
+
+</td>
+</tr>
+<tr>
+<td>
+
+Target Catalog
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+❌
+
+</td>
+</tr>
+<tr>
+<td>
+
+Target Schema
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td>
+
+Non-nullable fields are marked NOT NULL
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td rowspan="4">
+
+Catalog (GetObjects)
+
+</td>
+<td>
+
+depth=catalogs
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td>
+
+depth=db_schemas
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td>
+
+depth=tables
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td>
+
+depth=columns (all)
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td colspan="2">
+
+Get Parameter Schema
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+❌
+
+</td>
+</tr>
+<tr>
+<td colspan="2">
+
+Get Table Schema
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td colspan="2">
+
+Prepared Statements
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td colspan="2">
+
+Transactions
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+</tbody>
 </table>
 
 ### Types
@@ -694,20 +839,15 @@ ARRAY [^10] [^11] [^12]
 
 </td>
 </tr>
-<tr class="row-with-cell-borders">
+<tr>
 <td style="text-align: left;">
 
 string
 
 </td>
-<td colspan="2" style="text-align: center;">
+<td colspan="3" style="text-align: center;">
 
 STRING
-
-</td>
-<td style="text-align: center;">
-
-❌
 
 </td>
 </tr>
@@ -1096,6 +1236,22 @@ The BigQuery driver supports using the [Storage Write API](https://docs.cloud.go
 
   Can also be set on initial connection.
 
+### Metadata Options
+
+`bigquery.skip_hidden_datasets`
+: **Type:** boolean. **Default:** `false`
+
+  Leave hidden datasets, whose name starts with an underscore, out of `GetObjects`.
+
+  Can also be set on initial connection.
+
+`bigquery.skip_query_result_tables`
+: **Type:** boolean. **Default:** `false`
+
+  Leave the tables of cached query results out of `GetObjects`: tables whose name starts with `anon`, inside hidden datasets whose name consists of an underscore and 40 hex digits. Tables in other hidden datasets are kept.
+
+  Can also be set on initial connection.
+
 ### Query Options
 
 `bigquery.query.allow_large_results`
@@ -1224,6 +1380,7 @@ The BigQuery driver supports using the [Storage Write API](https://docs.cloud.go
 
 To see documentation for previous versions of this driver, see the following:
 
+- [v1.15.0](./v1.15.0.md)
 - [v1.14.1](./v1.14.1.md)
 - [v1.14.0](./v1.14.0.md)
 - [v1.13.0](./v1.13.0.md)

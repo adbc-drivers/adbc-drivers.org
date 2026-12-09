@@ -17,6 +17,19 @@
 
 # Changelog for Trino Driver
 
+## v0.9.0 (2026-12-08)
+
+### New Features
+
+- Add some XDBC info in GetInfo
+- Support query cancellation
+- Reuse the OAuth token across connections and processes
+
+### Bug Fixes
+
+- Update dependencies to pick up CVE fixes
+- Adopt row cancellation handling
+
 ## v0.8.0 (2026-11-10)
 
 ### New Features

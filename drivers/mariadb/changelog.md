@@ -17,6 +17,18 @@
 
 # Changelog for MariaDB Driver
 
+## v0.2.0 (2026-12-08)
+
+### New Features
+
+- Cancel queries with KILL QUERY instead of closing the connection
+- Add some XDBC info in GetInfo
+
+### Bug Fixes
+
+- Update dependencies to pick up CVE fixes
+- Handle BIGINT UNSIGNED
+
 ## v0.1.6 (2026-11-10)
 
 Initial release.

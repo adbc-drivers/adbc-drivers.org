@@ -27,6 +27,7 @@ Documentation for the following ADBC Driver Foundry drivers is hosted on this we
 - {doc}`bigquery/index`
 - {doc}`cassandra/index`
 - {doc}`clickhouse/index` {vendor-supported}`clickhouse`
+- {doc}`clickzetta/index`
 - {doc}`databricks/index`
 - {doc}`datafusion/index`
 - {doc}`druid/index`
@@ -55,6 +56,7 @@ athena/index.md
 bigquery/index.md
 cassandra/index.md
 clickhouse/index.md
+clickzetta/index.md
 databricks/index.md
 datafusion/index.md
 druid/index.md

@@ -394,6 +394,9 @@ driver_header_links_config = {
     "clickhouse": [
         {"url": "https://github.com/ClickHouse/adbc_clickhouse", "label": "GitHub"},
     ],
+    "clickzetta": [
+        {"url": "https://github.com/adbc-drivers/clickzetta", "label": "GitHub"},
+    ],
     "databricks": [
         {"url": "https://github.com/adbc-drivers/databricks", "label": "GitHub"},
     ],

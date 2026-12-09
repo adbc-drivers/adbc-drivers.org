@@ -17,6 +17,18 @@
 
 # Changelog for MySQL Driver
 
+## v0.9.0 (2026-12-08)
+
+### New Features
+
+- Support Project in Substrait plans
+- Cancel queries server-side when statement is cancelled
+- Add some XDBC info in GetInfo
+- Support OpenID Connect token authentication
+
+### Bug Fixes
+
+- Update dependencies to pick up CVE fixes
 
 ## v0.8.0 (2026-11-10)
 

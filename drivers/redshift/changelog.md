@@ -17,6 +17,16 @@
 
 # Changelog for Amazon Redshift Driver
 
+## v1.11.0 (2026-12-08)
+
+### New Features
+
+- Align table types with JDBC driver
+
+### Bug Fixes
+
+- Update dependencies to pick up CVE fixes
+
 ## v1.10.0 (2026-12-01)
 
 ### New Features

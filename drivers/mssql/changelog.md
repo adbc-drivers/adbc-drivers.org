@@ -17,6 +17,24 @@
 
 # Changelog for Microsoft SQL Server Driver
 
+## v1.9.0 (2026-12-09)
+
+### New Features
+
+- Support executable workload identity for SQL authentication
+- Return XDBC column metadata in GetObjects
+- Return system tables in GetObjects
+- Support ExecuteSchema with bound parameters
+- Add some XDBC info in GetInfo
+- Accept JDBC table type filters
+- Cancel query server-side when statement is cancelled
+- Upgrade to go-mssqldb 1.12.0
+
+### Bug Fixes
+
+- Update dependencies to pick up CVE fixes
+- Properly retrieve Azure credential from driver
+- Properly handle `fedauth` case-insensitively
 
 ## v1.8.0 (2026-11-10)
 

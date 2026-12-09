@@ -10,6 +10,7 @@
 :hidden:
 
 Changelog <changelog.md>
+v1.9.0 <v1.9.0.md>
 v1.8.0 <v1.8.0.md>
 v1.7.1 <v1.7.1.md>
 v1.7.0 <v1.7.0.md>
@@ -30,7 +31,7 @@ v1.0.0 <v1.0.0.md>
 This project is not associated with Microsoft.
 :::
 
-[{badge-primary}`Driver Version|v1.8.0`](#driver-mssql-v1.8.0 "Permalink") {badge-secondary}`Release Date|2026-11-10` {badge-success}`Tested With|Microsoft SQL Server 2022` {badge-success}`Tested With|Microsoft SQL Server 2025` {badge-success}`Tested With|Fabric Data Warehouse azure`
+[{badge-primary}`Driver Version|v1.9.0`](#driver-mssql-v1.9.0 "Permalink") {badge-secondary}`Release Date|2026-12-09` {badge-success}`Tested With|Microsoft SQL Server 2022` {badge-success}`Tested With|Microsoft SQL Server 2025` {badge-success}`Tested With|Fabric Data Warehouse azure`
 
 This driver provides access to [Microsoft SQL Server][mssql].
 
@@ -93,6 +94,34 @@ Examples:
 
 EntraID (Azure Active Directory) authentication is enabled by adding a `fedauth` parameter to your connection URI. For more information, see the documentation for [Microsoft's official Go MSSQL driver](https://github.com/microsoft/go-mssqldb?tab=readme-ov-file#azure-active-directory-authentication).
 
+#### Using an executable for workload identity federation
+
+A workload connecting to Azure SQL Database or a Fabric Warehouse can supply a fresh external OIDC assertion on demand. Configure a federated identity credential on your Entra application with the helper's issuer, subject, and audience (commonly `api://AzureADTokenExchange`). Grant that application's service principal access to the target database or warehouse.
+
+Set the options when creating the ADBC database. This example connection profile uses the public Azure SQL scope. Use your warehouse's SQL endpoint and database name for Fabric.
+
+```toml
+profile_version = 1
+driver = "mssql"
+
+[Options]
+uri = "mssql://CLIENT_ID%40TENANT_ID@my-server.database.windows.net:1433?database=my_database&fedauth=WorkloadIdentityExecutable&encrypt=true"
+"mssql.auth.workload_identity_executable.executable" = '["/opt/bin/workload-assertion", "--audience", "api://AzureADTokenExchange"]'
+"mssql.auth.workload_identity_executable.executable_timeout_ms" = "30000"
+```
+
+The username is the client ID followed by an optional URL-encoded `@tenantID`. Omitted IDs default to `AZURE_CLIENT_ID` and `AZURE_TENANT_ID`.
+
+The executable option is a JSON array of strings, giving the absolute path of a trusted executable followed by its literal arguments.
+
+:::{warning}
+A profile with this setting can run code as the application user.
+:::
+
+The helper must exit successfully and write one compact signed JWT to stdout; total stdout is limited to 64 KiB. A launch failure, nonzero exit, timeout, or malformed output fails authentication.
+
+<!-- Once cookbook is merged, we can update this to link the example. -->
+
 #### Connecting with a Pre-Acquired Access Token
 
 If your application already manages its own EntraID token acquisition and refresh (for example, it runs inside an orchestration platform that mints tokens on its behalf), you can hand a token directly to the driver instead of having the driver acquire one itself. Set `fedauth=ActiveDirectoryServicePrincipalAccessToken` and supply the token as the password, either as the password portion of the URI (as with standard SQL authentication) or as an explicit `password` query parameter:
@@ -119,96 +148,256 @@ Treat the access token as a secret. Avoid logging connection URIs that embed a t
 
 This driver also supports other types of connection strings that are supported by [Microsoft's official Go MSSQL driver](https://github.com/microsoft/go-mssqldb/tree/main?tab=readme-ov-file#the-connection-string-can-be-specified-in-one-of-three-formats).
 
+#### Troubleshooting
+
+An error like this means that you may be trying to log in to the wrong database; specify `&database=<your-database-here>` if needed:
+
+```
+[mssql] Could not create connection with EntraID auth: login error: Login failed for user '<token-identified principal>'. (ErrorNumber 18456, State 1, Class 14, LineNo 1)
+```
+
 ## Feature & Type Support
 
 <table class="docutils data align-default" style="width: 100%">
-  <colgroup>
-    <col span="1" style="width: 25%;">
-    <col span="1" style="width: 25%;">
-    <col span="1" style="width: 25.0%;">
-    <col span="1" style="width: 25.0%;">
-  </colgroup>
-  <thead>
-    <tr>
-      <th colspan="2">Feature</th>
-      <th style="text-align: center;">Microsoft SQL Server</th>
-      <th style="text-align: center;">Fabric Data Warehouse</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td colspan="2">Bind Parameters</td>
-      <td colspan="2" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td rowspan="8">Bulk Ingestion</td>
-      <td>Create</td>
-      <td colspan="2" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td>Append</td>
-      <td colspan="2" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td>Create/Append</td>
-      <td colspan="2" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td>Replace</td>
-      <td colspan="2" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td>Temporary Table</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-      <td colspan="1" style="text-align: center;">❌</td>
-    </tr>
-    <tr>
-      <td>Target Catalog</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-      <td colspan="1" style="text-align: center;">❌</td>
-    </tr>
-    <tr>
-      <td>Target Schema</td>
-      <td colspan="2" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td>Non-nullable fields are marked NOT NULL</td>
-      <td colspan="2" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td rowspan="4">Catalog (GetObjects)</td>
-      <td>depth=catalogs</td>
-      <td colspan="2" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td>depth=db_schemas</td>
-      <td colspan="2" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td>depth=tables</td>
-      <td colspan="2" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td>depth=columns (all)</td>
-      <td colspan="2" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td colspan="2">Get Parameter Schema</td>
-      <td colspan="2" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td colspan="2">Get Table Schema</td>
-      <td colspan="2" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td colspan="2">Prepared Statements</td>
-      <td colspan="2" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td colspan="2">Transactions</td>
-      <td colspan="2" style="text-align: center;">✅</td>
-    </tr>
-  </tbody>
+<colgroup>
+<col span="1" style="width: 25%;">
+<col span="1" style="width: 25%;">
+<col span="1" style="width: 25.0%;">
+<col span="1" style="width: 25.0%;">
+</colgroup>
+<thead>
+<tr>
+<th colspan="2">Feature</th>
+<th style="text-align: center;">Microsoft SQL Server</th>
+<th style="text-align: center;">Fabric Data Warehouse</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td colspan="2">
+
+Bind Parameters
+
+</td>
+<td colspan="2" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td rowspan="8">
+
+Bulk Ingestion
+
+</td>
+<td>
+
+Create
+
+</td>
+<td colspan="2" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td>
+
+Append
+
+</td>
+<td colspan="2" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td>
+
+Create/Append
+
+</td>
+<td colspan="2" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td>
+
+Replace
+
+</td>
+<td colspan="2" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td>
+
+Temporary Table
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+❌
+
+</td>
+</tr>
+<tr>
+<td>
+
+Target Catalog
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+❌
+
+</td>
+</tr>
+<tr>
+<td>
+
+Target Schema
+
+</td>
+<td colspan="2" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td>
+
+Non-nullable fields are marked NOT NULL
+
+</td>
+<td colspan="2" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td rowspan="4">
+
+Catalog (GetObjects)
+
+</td>
+<td>
+
+depth=catalogs
+
+</td>
+<td colspan="2" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td>
+
+depth=db_schemas
+
+</td>
+<td colspan="2" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td>
+
+depth=tables
+
+</td>
+<td colspan="2" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td>
+
+depth=columns (all)
+
+</td>
+<td colspan="2" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td colspan="2">
+
+Get Parameter Schema
+
+</td>
+<td colspan="2" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td colspan="2">
+
+Get Table Schema
+
+</td>
+<td colspan="2" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td colspan="2">
+
+Prepared Statements
+
+</td>
+<td colspan="2" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td colspan="2">
+
+Transactions
+
+</td>
+<td colspan="2" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+</tbody>
 </table>
 
 ### Types
@@ -1782,14 +1971,15 @@ This driver was tested on:
 
 - Microsoft SQL Server `12.0.2000.8 SQL Azure`
 
-- Microsoft SQL Server `16.0.4315.2 Enterprise Evaluation Edition (64-bit)`
+- Microsoft SQL Server `16.0.4335.5 Enterprise Evaluation Edition (64-bit)`
 
-- Microsoft SQL Server `17.0.5045.3 Enterprise Evaluation Edition (64-bit)`
+- Microsoft SQL Server `17.0.5075.4 Enterprise Evaluation Edition (64-bit)`
 
 ## Previous Versions
 
 To see documentation for previous versions of this driver, see the following:
 
+- [v1.8.0](./v1.8.0.md)
 - [v1.7.1](./v1.7.1.md)
 - [v1.7.0](./v1.7.0.md)
 - [v1.6.2](./v1.6.2.md)

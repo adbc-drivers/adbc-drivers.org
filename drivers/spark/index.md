@@ -22,6 +22,7 @@
 :hidden:
 
 Changelog <changelog.md>
+v0.5.0 <v0.5.0.md>
 v0.4.0 <v0.4.0.md>
 v0.3.0 <v0.3.0.md>
 v0.2.2 <v0.2.2.md>
@@ -32,7 +33,7 @@ v0.1.0-alpha.3 <v0.1.0-alpha.3.md>
 v0.1.0-alpha.2 <v0.1.0-alpha.2.md>
 :::
 
-[{badge-primary}`Driver Version|v0.4.0`](#driver-spark-v0.4.0 "Permalink") {badge-secondary}`Release Date|2026-11-10` {badge-success}`Tested With|Spark 3.x (Hive metastore) 3.5-livy` {badge-success}`Tested With|Spark 3.x (Hive metastore) 3.5-thrift` {badge-success}`Tested With|Spark 4.x (Hive metastore) 4.0-connect` {badge-success}`Tested With|Spark 4.x (Hive metastore) 4.0-thrift` {badge-success}`Tested With|Spark 4.x (Hive metastore) 4.0-thrifthttp` {badge-success}`Tested With|Spark 4.x (Hive metastore) 4.1-connect` {badge-success}`Tested With|Spark 4.x (Hive metastore) 4.2-connect` {badge-success}`Tested With|Spark 4.x (Hive metastore) 4.3-connect` {badge-success}`Tested With|Spark 4.x (Hive metastore) emr-8.0-connect` {badge-success}`Tested With|Spark 4.x (Iceberg metastore) 4.1-connect`
+[{badge-primary}`Driver Version|v0.5.0`](#driver-spark-v0.5.0 "Permalink") {badge-secondary}`Release Date|2026-12-09` {badge-success}`Tested With|Spark 3.x (Hive metastore) 3.5-livy` {badge-success}`Tested With|Spark 3.x (Hive metastore) 3.5-thrift` {badge-success}`Tested With|Spark 4.x (Hive metastore) 4.0-connect` {badge-success}`Tested With|Spark 4.x (Hive metastore) 4.0-thrift` {badge-success}`Tested With|Spark 4.x (Hive metastore) 4.0-thrifthttp` {badge-success}`Tested With|Spark 4.x (Hive metastore) 4.1-connect` {badge-success}`Tested With|Spark 4.x (Hive metastore) 4.2-connect` {badge-success}`Tested With|Spark 4.x (Hive metastore) 4.3-connect` {badge-success}`Tested With|Spark 4.x (Hive metastore) emr-8.0-connect` {badge-success}`Tested With|Spark 4.x (Iceberg metastore) 4.1-connect`
 
 This driver provides access to [Apache Spark][spark] (commonly referred to
 as just "Spark").
@@ -116,6 +117,11 @@ These parameters can be specified in the URI as query parameters, or as connecti
   Currently only `sql` is tested/supported.
   :::
 
+`spark.connect.call_header.<HEADER_NAME>` (query parameter: `connect.call_header.<HEADER_NAME>`)
+: **Type**: string. **Scope**: database and connection.
+
+  Only supported for Spark Connect. Add arbitrary HTTP headers to be sent on requests. Binary headers are not currently supported.
+
 `spark.connect.session_id` (query parameter: `connect.session_id`)
 : **Type**: string.
 
@@ -137,7 +143,7 @@ These parameters can be specified in the URI as query parameters, or as connecti
   For the Livy backend, whether to delete the session when the connection is closed. Set to `false` to keep a session available after closing the connection.
 
 `spark.tls` (query parameter: `tls`)
-: **Type** boolean. **Default**: false.
+: **Type** boolean. **Default**: true for `connect`, false otherwise.
 
   Whether to use TLS for connecting. Only applies to `connect`, `livy`, and `thrift+http`.
 
@@ -241,100 +247,267 @@ Support is still experimental; Fabric is not yet part of integration testing.
 ## Feature & Type Support
 
 <table class="docutils data align-default" style="width: 100%">
-  <colgroup>
-    <col span="1" style="width: 25%;">
-    <col span="1" style="width: 25%;">
-    <col span="1" style="width: 16.666666666666668%;">
-    <col span="1" style="width: 16.666666666666668%;">
-    <col span="1" style="width: 16.666666666666668%;">
-  </colgroup>
-  <thead>
-    <tr>
-      <th colspan="2">Feature</th>
-      <th style="text-align: center;">Spark 3.x (Hive metastore)</th>
-      <th style="text-align: center;">Spark 4.x (Hive metastore)</th>
-      <th style="text-align: center;">Spark 4.x (Iceberg metastore)</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td colspan="2">Bind Parameters</td>
-      <td colspan="3" style="text-align: center;">❌</td>
-    </tr>
-    <tr>
-      <td rowspan="8">Bulk Ingestion</td>
-      <td>Create</td>
-      <td colspan="3" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td>Append</td>
-      <td colspan="3" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td>Create/Append</td>
-      <td colspan="3" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td>Replace</td>
-      <td colspan="3" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td>Temporary Table</td>
-      <td colspan="3" style="text-align: center;">❌</td>
-    </tr>
-    <tr>
-      <td>Target Catalog</td>
-      <td colspan="3" style="text-align: center;">❌</td>
-    </tr>
-    <tr>
-      <td>Target Schema</td>
-      <td colspan="3" style="text-align: center;">❌</td>
-    </tr>
-    <tr>
-      <td>Non-nullable fields are marked NOT NULL</td>
-      <td colspan="3" style="text-align: center;">❌</td>
-    </tr>
-    <tr>
-      <td rowspan="4">Catalog (GetObjects)</td>
-      <td>depth=catalogs</td>
-      <td colspan="3" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td>depth=db_schemas</td>
-      <td colspan="1" style="text-align: center;">✅</td>
-      <td colspan="1" style="text-align: center;">
+<colgroup>
+<col span="1" style="width: 25%;">
+<col span="1" style="width: 25%;">
+<col span="1" style="width: 16.666666666666668%;">
+<col span="1" style="width: 16.666666666666668%;">
+<col span="1" style="width: 16.666666666666668%;">
+</colgroup>
+<thead>
+<tr>
+<th colspan="2">Feature</th>
+<th style="text-align: center;">Spark 3.x (Hive metastore)</th>
+<th style="text-align: center;">Spark 4.x (Hive metastore)</th>
+<th style="text-align: center;">Spark 4.x (Iceberg metastore)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td colspan="2">
+
+Bind Parameters
+
+</td>
+<td colspan="3" style="text-align: center;">
+
+❌
+
+</td>
+</tr>
+<tr>
+<td rowspan="8">
+
+Bulk Ingestion
+
+</td>
+<td>
+
+Create
+
+</td>
+<td colspan="3" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td>
+
+Append
+
+</td>
+<td colspan="3" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td>
+
+Create/Append
+
+</td>
+<td colspan="3" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td>
+
+Replace
+
+</td>
+<td colspan="3" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td>
+
+Temporary Table
+
+</td>
+<td colspan="3" style="text-align: center;">
+
+❌
+
+</td>
+</tr>
+<tr>
+<td>
+
+Target Catalog
+
+</td>
+<td colspan="3" style="text-align: center;">
+
+❌
+
+</td>
+</tr>
+<tr>
+<td>
+
+Target Schema
+
+</td>
+<td colspan="3" style="text-align: center;">
+
+❌
+
+</td>
+</tr>
+<tr>
+<td>
+
+Non-nullable fields are marked NOT NULL
+
+</td>
+<td colspan="3" style="text-align: center;">
+
+❌
+
+</td>
+</tr>
+<tr>
+<td rowspan="4">
+
+Catalog (GetObjects)
+
+</td>
+<td>
+
+depth=catalogs
+
+</td>
+<td colspan="3" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td>
+
+depth=db_schemas
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+<td colspan="1" style="text-align: center;">
 
 ⚠️ [^9]
 
 </td>
-      <td colspan="1" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td>depth=tables</td>
-      <td colspan="3" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td>depth=columns (all)</td>
-      <td colspan="3" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td colspan="2">Get Parameter Schema</td>
-      <td colspan="3" style="text-align: center;">❌</td>
-    </tr>
-    <tr>
-      <td colspan="2">Get Table Schema</td>
-      <td colspan="1" style="text-align: center;">❌</td>
-      <td colspan="2" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td colspan="2">Prepared Statements</td>
-      <td colspan="3" style="text-align: center;">✅</td>
-    </tr>
-    <tr>
-      <td colspan="2">Transactions</td>
-      <td colspan="3" style="text-align: center;">❌</td>
-    </tr>
-  </tbody>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td>
+
+depth=tables
+
+</td>
+<td colspan="2" style="text-align: center;">
+
+⚠️ [^9]
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+❌
+
+</td>
+</tr>
+<tr>
+<td>
+
+depth=columns (all)
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+⚠️ [^9]
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td colspan="2">
+
+Get Parameter Schema
+
+</td>
+<td colspan="3" style="text-align: center;">
+
+❌
+
+</td>
+</tr>
+<tr>
+<td colspan="2">
+
+Get Table Schema
+
+</td>
+<td colspan="1" style="text-align: center;">
+
+❌
+
+</td>
+<td colspan="2" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td colspan="2">
+
+Prepared Statements
+
+</td>
+<td colspan="3" style="text-align: center;">
+
+✅
+
+</td>
+</tr>
+<tr>
+<td colspan="2">
+
+Transactions
+
+</td>
+<td colspan="3" style="text-align: center;">
+
+❌
+
+</td>
+</tr>
+</tbody>
 </table>
 
 ### Types
@@ -860,7 +1033,7 @@ This driver was tested on:
 
 - Apache Spark `3.5.9 7c14a3c28b141cc97a330c4d0f5d2a6da7267f85 (Apache Livy)`
 
-- Apache Spark `4.0.2 10f33deed4f2f65836382f1efe4e9388b8b7e7cd (Spark Connect)`
+- Apache Spark `4.0.2 c79005e837df70dcbd732f414ab6e1cb3ab791f6 (Spark Connect)`
 
 - Apache Spark `4.0.5 (HiveServer2+HTTP)`
 
@@ -878,6 +1051,7 @@ This driver was tested on:
 
 To see documentation for previous versions of this driver, see the following:
 
+- [v0.4.0](./v0.4.0.md)
 - [v0.3.0](./v0.3.0.md)
 - [v0.2.2](./v0.2.2.md)
 - [v0.2.1](./v0.2.1.md)
