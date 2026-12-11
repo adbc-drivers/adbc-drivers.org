@@ -27,7 +27,6 @@ Documentation for the following ADBC Driver Foundry drivers is hosted on this we
 - {doc}`bigquery/index`
 - {doc}`cassandra/index`
 - {doc}`clickhouse/index` {vendor-supported}`clickhouse`
-- {doc}`clickzetta/index`
 - {doc}`databricks/index`
 - {doc}`datafusion/index`
 - {doc}`druid/index`
@@ -43,6 +42,7 @@ Documentation for the following ADBC Driver Foundry drivers is hosted on this we
 - {doc}`presto/index`
 - {doc}`quack/index`
 - {doc}`redshift/index`
+- {doc}`singdata/index` {vendor-supported}`singdata`
 - {doc}`singlestore/index` {vendor-supported}`singlestore`
 - {doc}`snowflake/index`
 - {doc}`spark/index`
@@ -56,7 +56,6 @@ athena/index.md
 bigquery/index.md
 cassandra/index.md
 clickhouse/index.md
-clickzetta/index.md
 databricks/index.md
 datafusion/index.md
 druid/index.md
@@ -72,6 +71,7 @@ oracle/index.md
 presto/index.md
 quack/index.md
 redshift/index.md
+singdata/index.md
 singlestore/index.md
 snowflake/index.md
 spark/index.md

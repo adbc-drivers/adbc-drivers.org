@@ -1,5 +1,5 @@
 ---
-# Copyright (c) 2025 ADBC Drivers Contributors
+# Copyright (c) 2026 ADBC Drivers Contributors
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -15,24 +15,32 @@
 {}
 ---
 
-(driver-clickzetta-v0.1.0-alpha.2)=
-# ClickZetta Driver v0.1.0-alpha.2
+# SingData
 
-{badge-primary}`Driver Version|v0.1.0-alpha.2` {badge-secondary}`Release Date|2026-12-08` {badge-success}`Tested With|ClickZetta 1`
+:::{toctree}
+:maxdepth: 1
+:hidden:
+
+Changelog <changelog.md>
+v0.1.0-alpha.5 <v0.1.0-alpha.5.md>
+v0.1.0-alpha.2 <v0.1.0-alpha.2.md>
+:::
+
+{badge-primary}`Driver Version|v0.1.0-alpha.5` {badge-secondary}`Release Date|2026-12-11` {badge-success}`Tested With|SingData 1`
 
 :::{warning}
 This is documentation for a prerelease version.
 :::
 
-This driver provides access to [ClickZetta][clickzetta], a cloud-native
+This driver provides access to [SingData][singdata], a cloud-native
 lakehouse platform for data analytics.
 
 ## Installation
 
-The ClickZetta driver can be installed with [dbc](https://docs.columnar.tech/dbc):
+The SingData preview driver can be installed with [dbc](https://docs.columnar.tech/dbc):
 
 ```bash
-dbc install --pre clickzetta
+dbc install --pre singdata
 ```
 
 ## Connecting
@@ -43,15 +51,15 @@ To connect, configure the connection options below to match your environment and
 from adbc_driver_manager import dbapi
 
 conn = dbapi.connect(
-    driver="clickzetta",
+    driver="singdata",
     db_kwargs={
-        "clickzetta.service": "your-service-endpoint",
-        "clickzetta.workspace": "your-workspace",
-        "clickzetta.instance": "your-instance",
-        "clickzetta.vcluster": "your-vcluster",
+        "singdata.service": "your-service-endpoint",
+        "singdata.workspace": "your-workspace",
+        "singdata.instance": "your-instance",
+        "singdata.vcluster": "your-vcluster",
         "username": "your-username",
         "password": "your-password",
-        "clickzetta.schema": "public",
+        "singdata.schema": "public",
     },
 )
 ```
@@ -62,26 +70,26 @@ Note: The example above is for Python using the [adbc-driver-manager](https://py
 
 | Option | Description | Required |
 |--------|-------------|----------|
-| `clickzetta.service` | ClickZetta service endpoint | Yes |
-| `clickzetta.workspace` | Workspace name | Yes |
-| `clickzetta.instance` | Instance name | Yes |
-| `clickzetta.vcluster` | Virtual cluster name | Yes |
+| `singdata.service` | SingData service endpoint | Yes |
+| `singdata.workspace` | Workspace name | Yes |
+| `singdata.instance` | Instance name | Yes |
+| `singdata.vcluster` | Virtual cluster name | Yes |
 | `username` | Username for authentication | Yes |
 | `password` | Password for authentication | Yes |
-| `clickzetta.schema` | Default schema | No |
-| `clickzetta.protocol` | Service protocol override | No |
-| `clickzetta.pat` | Personal access token (alternative to username/password) | No |
+| `singdata.schema` | Default schema | No |
+| `singdata.protocol` | Service protocol override | No |
+| `singdata.pat` | Personal access token (alternative to username/password) | No |
 
 ### Connection String Format
 
-ClickZetta supports a DSN-style connection string:
+The driver accepts a DSN-style connection string in the `uri` option:
 
 ```
 <username>:<password>@<protocol>(<service>)/<schema>?virtualCluster=<vcluster>&workspace=<workspace>&instance=<instance>
 ```
 
 Components:
-- `service`: (required) ClickZetta service endpoint
+- `service`: (required) SingData service endpoint
 - `workspace`: (required) Workspace name
 - `instance`: (required) Instance name
 - `vcluster`: (required) Virtual cluster name
@@ -109,7 +117,7 @@ Examples:
 <thead>
 <tr>
 <th colspan="2">Feature</th>
-<th style="text-align: center;">ClickZetta</th>
+<th style="text-align: center;">SingData</th>
 </tr>
 </thead>
 <tbody>
@@ -239,7 +247,7 @@ depth=catalogs
 </td>
 <td colspan="1" style="text-align: center;">
 
-❌
+✅
 
 </td>
 </tr>
@@ -251,7 +259,7 @@ depth=db_schemas
 </td>
 <td colspan="1" style="text-align: center;">
 
-❌
+✅
 
 </td>
 </tr>
@@ -263,7 +271,7 @@ depth=tables
 </td>
 <td colspan="1" style="text-align: center;">
 
-❌
+✅
 
 </td>
 </tr>
@@ -275,7 +283,7 @@ depth=columns (all)
 </td>
 <td colspan="1" style="text-align: center;">
 
-❌
+✅
 
 </td>
 </tr>
@@ -342,7 +350,7 @@ Transactions
 <thead>
 <tr>
 <th style="text-align: left; vertical-align: middle;">Database Type</th>
-<th style="text-align: center;">ClickZetta</th>
+<th style="text-align: center;">SingData</th>
 </tr>
 </thead>
 <tbody>
@@ -504,7 +512,7 @@ timestamp[us]
 <thead>
 <tr>
 <th rowspan="3" style="text-align: left; vertical-align: middle;">Arrow Type</th>
-<th colspan="2" style="text-align: center;">ClickZetta Type</th>
+<th colspan="2" style="text-align: center;">SingData Type</th>
 </tr>
 <tr>
 <th style="text-align: center;">Bind</th>
@@ -801,8 +809,12 @@ TIMESTAMP
 
 This driver was tested on:
 
-- ClickZetta `v0.0.23`
+- SingData `v0.0.23`
 
+## Previous Versions
 
+To see documentation for previous versions of this driver, see the following:
 
-[clickzetta]: https://www.singdata.com/
+- [v0.1.0-alpha.2](./v0.1.0-alpha.2.md)
+
+[singdata]: https://www.singdata.com/
