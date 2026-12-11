@@ -402,9 +402,6 @@ driver_header_links_config = {
     "clickhouse": [
         {"url": "https://github.com/ClickHouse/adbc_clickhouse", "label": "GitHub"},
     ],
-    "singdata": [
-        {"url": "https://github.com/adbc-drivers/singdata", "label": "GitHub"},
-    ],
     "databricks": [
         {"url": "https://github.com/adbc-drivers/databricks", "label": "GitHub"},
     ],
@@ -449,6 +446,9 @@ driver_header_links_config = {
     ],
     "redshift": [
         {"url": "https://github.com/adbc-drivers/redshift", "label": "GitHub"},
+    ],
+    "singdata": [
+        {"url": "https://github.com/adbc-drivers/singdata", "label": "GitHub"},
     ],
     "singlestore": [
         {

@@ -56,7 +56,6 @@ athena/index.md
 bigquery/index.md
 cassandra/index.md
 clickhouse/index.md
-singdata/index.md
 databricks/index.md
 datafusion/index.md
 druid/index.md
@@ -72,6 +71,7 @@ oracle/index.md
 presto/index.md
 quack/index.md
 redshift/index.md
+singdata/index.md
 singlestore/index.md
 snowflake/index.md
 spark/index.md
