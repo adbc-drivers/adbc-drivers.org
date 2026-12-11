@@ -15,8 +15,16 @@
 {}
 ---
 
-# Changelog for ClickZetta Driver
+# Changelog for SingData Driver
+
+## v0.1.0-alpha.5 (2026-12-11)
+
+Initial release under the `singdata` name.
 
 ## v0.1.0-alpha.2 (2026-12-08)
+
+:::{warning}
+This release was published under `clickzetta` and was withdrawn.
+:::
 
 Initial release.

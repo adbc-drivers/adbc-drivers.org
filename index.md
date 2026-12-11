@@ -195,12 +195,6 @@ Drivers available on [dbc](https://columnar.tech/dbc/) from the ADBC Driver Foun
 ::::
 
 ::::{grid-item-card}
-:link: drivers/clickzetta/index
-:link-type: doc
-**ClickZetta**
-::::
-
-::::{grid-item-card}
 :link: drivers/databricks/index
 :link-type: doc
 :class-body: sd-card-with-icon
@@ -414,6 +408,25 @@ Drivers available on [dbc](https://columnar.tech/dbc/) from the ADBC Driver Foun
 :alt:
 :::
 :::{image} _static/driver_icons/color/dark_mode/presto.svg
+:class: only-dark
+:width: 24px
+:align: center
+:alt:
+:::
+::::
+
+::::{grid-item-card}
+:link: drivers/singdata/index
+:link-type: doc
+:class-body: sd-card-with-icon
+**SingData**
+:::{image} _static/driver_icons/color/light_mode/singdata.svg
+:class: only-light
+:width: 24px
+:align: center
+:alt:
+:::
+:::{image} _static/driver_icons/color/dark_mode/singdata.svg
 :class: only-dark
 :width: 24px
 :align: center

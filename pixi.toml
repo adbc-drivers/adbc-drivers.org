@@ -41,6 +41,7 @@ matplotlib = ">=3.10.6,<4"
 [pypi-dependencies]
 ablog = ">=0.11.13, <0.12"
 sphinx-immaterial = ">=0.13.9, <0.14"
+sphinx-reredirects = ">=1, <2"
 
 [environments]
 lint = ["lint"]

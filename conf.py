@@ -106,7 +106,14 @@ extensions = [
     "driver_header_links",
     "driver_vendor_support",
     "structured_data",
+    "sphinx_reredirects",
 ]
+
+redirects = {
+    "drivers/clickzetta/index": "../singdata/index.html",
+    "drivers/clickzetta/changelog": "../singdata/changelog.html",
+    "drivers/clickzetta/v0.1.0-alpha.2": "../singdata/v0.1.0-alpha.2.html",
+}
 
 templates_path = ["_templates"]
 exclude_patterns = [
@@ -310,6 +317,7 @@ driver_vendor_support_config = {
             "#drivers-and-language-clients"
         ),
     },
+    "singdata": "SingData developed the ADBC driver with support from the ADBC Driver Foundry.",
     "singlestore": {
         "text": (
             "The ADBC driver for SingleStore is maintained by SingleStore "
@@ -394,8 +402,8 @@ driver_header_links_config = {
     "clickhouse": [
         {"url": "https://github.com/ClickHouse/adbc_clickhouse", "label": "GitHub"},
     ],
-    "clickzetta": [
-        {"url": "https://github.com/adbc-drivers/clickzetta", "label": "GitHub"},
+    "singdata": [
+        {"url": "https://github.com/adbc-drivers/singdata", "label": "GitHub"},
     ],
     "databricks": [
         {"url": "https://github.com/adbc-drivers/databricks", "label": "GitHub"},

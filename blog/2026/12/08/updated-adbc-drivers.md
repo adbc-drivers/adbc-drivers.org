@@ -50,7 +50,11 @@ Additionally: we have patched the Arrow Flight SQL driver with the same CVE fixe
 - Add XDBC info in GetInfo
 - Improve GetObjects performance
 
-**[ADBC Driver for ClickZetta](https://github.com/adbc-drivers/clickzetta) version [0.1.0-alpha.2](/drivers/clickzetta/v0.1.0-alpha.2.md)**
+**[ADBC Driver for ClickZetta](https://github.com/adbc-drivers/clickzetta) version [0.1.0-alpha.2](/drivers/singdata/v0.1.0-alpha.2.md)**
+
+:::{warning}
+This driver was renamed to SingData and the driver under the ClickZetta name was withdrawn. Please use SingData instead.
+:::
 
 - Initial release
 
