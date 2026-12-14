@@ -24,7 +24,7 @@ orphan: true
 
 # Preview of a new ADBC driver for SingData
 
-A beta release of a new ADBC driver for [SingData](https://www.singdata.com/) is available through [dbc](https://docs.columnar.tech/dbc/). Install version 0.1.0-beta.5 with:
+A preview release of a new ADBC driver for [SingData](https://www.singdata.com/) is available through [dbc](https://docs.columnar.tech/dbc/). Install version 0.1.0-alpha.5 with:
 
 ```console
 $ dbc install --pre singdata
