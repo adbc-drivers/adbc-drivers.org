@@ -19,8 +19,10 @@
 # Driver Maturity
 
 Use these feature lists to assess whether a driver is ready for a prerelease
-or its first full release. A first full release is the first version without
-a prerelease suffix, such as `v0.1.0`.
+or its first full release.
+
+Prereleases use a version suffix such as `v0.1.0-alpha.1`. A first release is
+the first version without a prerelease suffix, such as `v0.1.0`.
 
 ## Pre-release Driver Feature List
 

@@ -358,7 +358,7 @@ The author of the driver is the primary owner of the repository and has administ
 
 See [Driver Maturity](driver-maturity.md) for the feature requirements for a
 prerelease and a first full release, including platform support, functionality,
-and validation. Prereleases use a version suffix such as `v0.1.0-alpha.1`.
+and validation.
 
 ### After I build my driver, how does it become available with dbc?
 
