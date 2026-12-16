@@ -382,6 +382,13 @@ driver_vendor_support_config = {
         "Oracle developed the ADBC driver for Oracle Database with support "
         "from the ADBC Driver Foundry."
     ),
+    "quixote": {
+        "text": (
+            "The Quixote ADBC driver is developed and maintained by Kenn Software, Inc."
+        ),
+        "link_text": "Quixote ADBC driver",
+        "link_url": "https://quixote.sh/adbc/",
+    },
 }
 
 # -- Driver Header Links Extension Configuration -----------------------------
@@ -443,6 +450,9 @@ driver_header_links_config = {
     ],
     "quack": [
         {"url": "https://github.com/adbc-drivers/quack", "label": "GitHub"},
+    ],
+    "quixote": [
+        {"url": "https://github.com/kenn-io/quixote", "label": "GitHub"},
     ],
     "redshift": [
         {"url": "https://github.com/adbc-drivers/redshift", "label": "GitHub"},

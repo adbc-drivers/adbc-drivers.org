@@ -1,0 +1,80 @@
+<!-- Quixote logo mark from https://github.com/kenn-io/quixote/blob/v0.5.1/docs/user/assets/logo.svg. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <!-- True transparent knockout mask so lower sails, hub, and arrow-arch doorway separate cleanly on both light and dark backgrounds -->
+    <mask id="qx-tower-cutout">
+      <rect width="64" height="64" fill="#ffffff"/>
+      <!-- Arrow-pointed doorway cutout -->
+      <path d="M28.6 58.5 L28.6 49.8 L32 46.2 L35.4 49.8 L35.4 58.5 Z" fill="#000000"/>
+      <!-- Tight 1.2px knockout halo hugging each spar and slat where sails cross the tower -->
+      <g transform="translate(32 26)">
+        <circle cx="0" cy="0" r="5.8" fill="#000000"/>
+        <g transform="rotate(45)">
+          <line x1="0" y1="-4.8" x2="0" y2="-23.2" stroke="#000000" stroke-width="4.8" stroke-linecap="round"/>
+          <path d="M1.4 -8.2 L8.6 -11.1 L8.6 -8.3 L1.4 -5.4 Z" fill="#000000" stroke="#000000" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M1.4 -13.6 L9.4 -16.8 L9.4 -14.0 L1.4 -10.8 Z" fill="#000000" stroke="#000000" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M1.4 -19.0 L10.2 -22.5 L10.2 -19.7 L1.4 -16.2 Z" fill="#000000" stroke="#000000" stroke-width="2.2" stroke-linejoin="round"/>
+        </g>
+        <g transform="rotate(135)">
+          <line x1="0" y1="-4.8" x2="0" y2="-23.2" stroke="#000000" stroke-width="4.8" stroke-linecap="round"/>
+          <path d="M1.4 -8.2 L8.6 -11.1 L8.6 -8.3 L1.4 -5.4 Z" fill="#000000" stroke="#000000" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M1.4 -13.6 L9.4 -16.8 L9.4 -14.0 L1.4 -10.8 Z" fill="#000000" stroke="#000000" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M1.4 -19.0 L10.2 -22.5 L10.2 -19.7 L1.4 -16.2 Z" fill="#000000" stroke="#000000" stroke-width="2.2" stroke-linejoin="round"/>
+        </g>
+        <g transform="rotate(225)">
+          <line x1="0" y1="-4.8" x2="0" y2="-23.2" stroke="#000000" stroke-width="4.8" stroke-linecap="round"/>
+          <path d="M1.4 -8.2 L8.6 -11.1 L8.6 -8.3 L1.4 -5.4 Z" fill="#000000" stroke="#000000" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M1.4 -13.6 L9.4 -16.8 L9.4 -14.0 L1.4 -10.8 Z" fill="#000000" stroke="#000000" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M1.4 -19.0 L10.2 -22.5 L10.2 -19.7 L1.4 -16.2 Z" fill="#000000" stroke="#000000" stroke-width="2.2" stroke-linejoin="round"/>
+        </g>
+        <g transform="rotate(315)">
+          <line x1="0" y1="-4.8" x2="0" y2="-23.2" stroke="#000000" stroke-width="4.8" stroke-linecap="round"/>
+          <path d="M1.4 -8.2 L8.6 -11.1 L8.6 -8.3 L1.4 -5.4 Z" fill="#000000" stroke="#000000" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M1.4 -13.6 L9.4 -16.8 L9.4 -14.0 L1.4 -10.8 Z" fill="#000000" stroke="#000000" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M1.4 -19.0 L10.2 -22.5 L10.2 -19.7 L1.4 -16.2 Z" fill="#000000" stroke="#000000" stroke-width="2.2" stroke-linejoin="round"/>
+        </g>
+      </g>
+    </mask>
+    <mask id="qx-hub-hole">
+      <rect width="64" height="64" fill="#ffffff"/>
+      <circle cx="32" cy="26" r="1.9" fill="#000000"/>
+    </mask>
+  </defs>
+
+  <!-- Minimalist La Mancha windmill tower (deep slate-teal that reads cleanly on both #fff and #09090b) -->
+  <g mask="url(#qx-tower-cutout)">
+    <path d="M25.0 31.8 L39.0 31.8 L44.2 58 L19.8 58 Z" fill="#334147"/>
+    <path d="M24.0 31.8 C24.0 23.6 40.0 23.6 40.0 31.8 Z" fill="#0f766e"/>
+  </g>
+
+  <!-- Four 45-degree windmill sails with 3 slanted columnar slats each -->
+  <g transform="translate(32 26)">
+    <g transform="rotate(45)">
+      <line x1="0" y1="-4.8" x2="0" y2="-23.2" stroke="#0f766e" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M1.4 -8.2 L8.6 -11.1 L8.6 -8.3 L1.4 -5.4 Z" fill="#0d9488"/>
+      <path d="M1.4 -13.6 L9.4 -16.8 L9.4 -14.0 L1.4 -10.8 Z" fill="#14b8a6"/>
+      <path d="M1.4 -19.0 L10.2 -22.5 L10.2 -19.7 L1.4 -16.2 Z" fill="#2dd4bf"/>
+    </g>
+    <g transform="rotate(135)">
+      <line x1="0" y1="-4.8" x2="0" y2="-23.2" stroke="#0f766e" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M1.4 -8.2 L8.6 -11.1 L8.6 -8.3 L1.4 -5.4 Z" fill="#0d9488"/>
+      <path d="M1.4 -13.6 L9.4 -16.8 L9.4 -14.0 L1.4 -10.8 Z" fill="#14b8a6"/>
+      <path d="M1.4 -19.0 L10.2 -22.5 L10.2 -19.7 L1.4 -16.2 Z" fill="#2dd4bf"/>
+    </g>
+    <g transform="rotate(225)">
+      <line x1="0" y1="-4.8" x2="0" y2="-23.2" stroke="#0f766e" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M1.4 -8.2 L8.6 -11.1 L8.6 -8.3 L1.4 -5.4 Z" fill="#0d9488"/>
+      <path d="M1.4 -13.6 L9.4 -16.8 L9.4 -14.0 L1.4 -10.8 Z" fill="#14b8a6"/>
+      <path d="M1.4 -19.0 L10.2 -22.5 L10.2 -19.7 L1.4 -16.2 Z" fill="#2dd4bf"/>
+    </g>
+    <g transform="rotate(315)">
+      <line x1="0" y1="-4.8" x2="0" y2="-23.2" stroke="#0f766e" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M1.4 -8.2 L8.6 -11.1 L8.6 -8.3 L1.4 -5.4 Z" fill="#0d9488"/>
+      <path d="M1.4 -13.6 L9.4 -16.8 L9.4 -14.0 L1.4 -10.8 Z" fill="#14b8a6"/>
+      <path d="M1.4 -19.0 L10.2 -22.5 L10.2 -19.7 L1.4 -16.2 Z" fill="#2dd4bf"/>
+    </g>
+  </g>
+
+  <!-- Hollow rotor hub -->
+  <circle cx="32" cy="26" r="4.4" fill="#14b8a6" mask="url(#qx-hub-hole)"/>
+</svg>

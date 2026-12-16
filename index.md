@@ -416,6 +416,25 @@ Drivers available on [dbc](https://columnar.tech/dbc/) from the ADBC Driver Foun
 ::::
 
 ::::{grid-item-card}
+:link: drivers/quixote/index
+:link-type: doc
+:class-body: sd-card-with-icon
+**Quixote**
+:::{image} _static/driver_icons/color/light_mode/quixote.svg
+:class: only-light
+:width: 24px
+:align: center
+:alt:
+:::
+:::{image} _static/driver_icons/color/dark_mode/quixote.svg
+:class: only-dark
+:width: 24px
+:align: center
+:alt:
+:::
+::::
+
+::::{grid-item-card}
 :link: drivers/singdata/index
 :link-type: doc
 :class-body: sd-card-with-icon

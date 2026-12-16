@@ -41,6 +41,7 @@ Documentation for the following ADBC Driver Foundry drivers is hosted on this we
 - {doc}`oracle/index` {vendor-supported}`oracle`
 - {doc}`presto/index`
 - {doc}`quack/index`
+- {doc}`quixote/index` {vendor-supported}`quixote`
 - {doc}`redshift/index`
 - {doc}`singdata/index` {vendor-supported}`singdata`
 - {doc}`singlestore/index` {vendor-supported}`singlestore`
@@ -70,6 +71,7 @@ mysql/index.md
 oracle/index.md
 presto/index.md
 quack/index.md
+quixote/index.md
 redshift/index.md
 singdata/index.md
 singlestore/index.md
