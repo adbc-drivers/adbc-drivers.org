@@ -128,9 +128,12 @@ Rationale: ADBC driver managers generally can infer the driver name from the URI
 - JSON should use `arrow.json`.
 - UUID should use `arrow.uuid`.
 - Variant types (and similar types, like Redshift's SUPER type) should use `arrow.parquet.variant`.
+- Vendor-specific data types without an Arrow representation should use `arrow.opaque`. Examples: HLLSKETCH and TIMETZ in Amazon Redshift.
 
 (style.behavior.metadata)=
 ### Metadata
+
+Guidelines for the result of GetObjects, and for vendor and XDBC information in the field metadata of result sets.
 
 [{anchor}`§ <style.behavior.metadata.consistency>`] Be generally consistent with the conventions of vendor-official JDBC/ODBC drivers where possible, though note other rules in this section.
 
