@@ -22,6 +22,7 @@
 :hidden:
 
 Changelog <changelog.md>
+v1.17.0 <v1.17.0.md>
 v1.16.0 <v1.16.0.md>
 v1.15.0 <v1.15.0.md>
 v1.14.1 <v1.14.1.md>
@@ -36,7 +37,7 @@ v1.10.0 <v1.10.0.md>
 v1.0.0 <v1.0.0.md>
 :::
 
-[{badge-primary}`Driver Version|v1.16.0`](#driver-bigquery-v1.16.0 "Permalink") {badge-secondary}`Release Date|2026-12-08` {badge-success}`Tested With|BigQuery 1.86.4`
+[{badge-primary}`Driver Version|v1.17.0`](#driver-bigquery-v1.17.0 "Permalink") {badge-secondary}`Release Date|2026-12-17` {badge-success}`Tested With|BigQuery 1.86.4`
 
 This driver provides access to [BigQuery][bigquery], a data warehouse offered by Google Cloud.
 
@@ -1120,6 +1121,12 @@ If the query result set is too large or the query is not supported, the backend 
 
 A selection of query statistics and other metadata is supplied in the metadata of the Arrow schema of the result set.
 
+### Partitioned Results
+
+`ExecutePartitions` runs the query, then opens a multi-stream [Storage Read API](https://docs.cloud.google.com/bigquery/docs/reference/storage) session on the destination table. It returns one partition for each stream. A partition does not contain credentials, so any connection can read it with its own credentials.
+
+BigQuery can return fewer streams than the driver asks for. Also, dry runs and bound parameters are not supported. Also see `bigquery.query.partitions.max_streams` and `bigquery.query.partitions.target_rows_per_stream` in [](#query-options) below.
+
 ### Storage Write API Support
 
 :::{warning}
@@ -1133,19 +1140,26 @@ The BigQuery driver supports using the [Storage Write API](https://docs.cloud.go
 ### Connection Options
 
 `bigquery.auth_type`
-: **Values:** `auth_bigquery`, `json_credential_file`, `json_credential_string`, `anonymous`, `user_authentication`, `app_default_credentials`, `json_credentials`, `oauth_client_ids`. **Default:** `auth_bigquery`. **URI Parameter:** `OAuthType`
+: **Values:** `auth_bigquery`, `json_credential_file`, `json_credential_string`, `anonymous`, `user_authentication`, `access_token`, `app_default_credentials`, `json_credentials`, `oauth_client_ids`. **Default:** `auth_bigquery`. **URI Parameter:** `OAuthType`
 
   How to authenticate.
+
+`bigquery.auth.access_token`
+: **Type:** string. **Default:** (empty)
+
+  If using `access_token` authentication, this is the OAuth 2.0 access token. The driver does not refresh it, so it must stay valid for the life of the connection. Not compatible with impersonation or Storage Write.
 
 `bigquery.auth.credentials`
 : **Type:** string. **Default:** (empty) **URI Parameter:** `AuthCredentials`
 
-  If using `json_credential_string` authentication, then this is the JSON blob containing the credentials. If using `json_credential_file`, then it is the path to the credentials file.
+  If using `json_credential_string` authentication, then this is the JSON blob containing the credentials. If using `json_credential_file`, then it is the path to the credentials file. Credential files must be regular files up to 1 MiB. This option is write-only and cannot be read back via `GetOption`.
 
 `bigquery.auth.credentials_type`
-: **Values:** `service_account`, `authorized_user`, `impersonated_service_account`, `external_account`. **Default:** (empty)
+: **Values:** `service_account`, `authorized_user`, `impersonated_service_account`, `external_account`. **Default:** `service_account`
 
-  If using `json_credential_string` or `json_credential_file` authentication, this is the type of the credentials contained within. If not specified, it will be detected.
+  If using `json_credential_string` or `json_credential_file` authentication, this is the expected `"type"` of the JSON credentials. The type is not detected automatically, and connecting fails if the `"type"` field in the JSON does not match, so set this option to use anything other than a service account key. It has no URI parameter; pass it as an option alongside the URI. For `impersonated_service_account`, the nested `source_credentials` must be `service_account` or `authorized_user`.
+
+  The driver checks only the credential type, not the URLs, `universe_domain`, or `credential_source` inside the JSON. Applications that accept connection options or credential files from external sources should limit which `bigquery.auth_type` and `bigquery.auth.credentials_type` values they allow (for example, not `json_credential_file` or `external_account`) and follow [Google Cloud's guidance on externally sourced credentials](https://cloud.google.com/docs/authentication/external/externally-sourced-credentials).
 
 `bigquery.auth.client_id`
 : **Type:** string. **Default:** (empty) **URI Parameter:** `AuthClientId`
@@ -1155,7 +1169,7 @@ The BigQuery driver supports using the [Storage Write API](https://docs.cloud.go
 `bigquery.auth.client_secret`
 : **Type:** string. **Default:** (empty) **URI Parameter:** `AuthClientSecret`
 
-  If using OAuth user authentication, this is the OAuth client secret.
+  If using OAuth user authentication, this is the OAuth client secret. This option is write-only and cannot be read back via `GetOption`.
 
 `bigquery.auth.quota_project`
 : **Type:** string. **Default:** (empty) **URI Parameter:** `QuotaProject`
@@ -1165,7 +1179,7 @@ The BigQuery driver supports using the [Storage Write API](https://docs.cloud.go
 `bigquery.auth.refresh_token`
 : **Type:** string. **Default:** (empty) **URI Parameter:** `AuthRefreshToken`
 
-  If using OAuth user authentication, this is the OAuth refresh token.
+  If using OAuth user authentication, this is the OAuth refresh token. This option is write-only and cannot be read back via `GetOption`.
 
 `bigquery.dataset_id`
 : **Type:** string. **Default:** (empty) **URI Parameter:** `DatasetId`
@@ -1192,6 +1206,11 @@ The BigQuery driver supports using the [Storage Write API](https://docs.cloud.go
 
   The scopes that the impersonated credential should have.
 
+`bigquery.impersonate.subject`
+: **Type:** string. **Default:** (empty)
+
+  The user to impersonate through domain-wide delegation of `bigquery.impersonate.target_principal`. This option needs `bigquery.impersonate.target_principal`. The base credential is Application Default Credentials.
+
 `bigquery.impersonate.target_principal`
 : **Type:** string. **Default:** (empty) **URI Parameter:** `ImpersonateTargetPrincipal`
 
@@ -1210,7 +1229,7 @@ The BigQuery driver supports using the [Storage Write API](https://docs.cloud.go
 `bigquery.storage_endpoint`
 : **Type:** string. **Default:** (empty)
 
-  Override the location of the gRPC API endpoint for BigQuery Storage; this can be used to connect to an emulator instead. It should be a `host:port`.
+  Override the location of the gRPC API endpoint for BigQuery Storage; this can be used to connect to an emulator instead. It should be a `host:port`. Connections to this endpoint use TLS unless `bigquery.auth_type` is `anonymous`.
 
 `bigquery.user_agent`
 : **Type:** string. **Default:** (empty)
@@ -1275,18 +1294,18 @@ The BigQuery driver supports using the [Storage Write API](https://docs.cloud.go
   Create a new session.
 
 `bigquery.query.default_dataset_id`
-: **Type:** string. **Default:** the current catalog of the connection
-
-  The dataset in which to locate unqualified table names.
-
-  This is more easily accessible through ADBC's current catalog option.
-
-`bigquery.query.default_project_id`
-: **Type:** string. **Default:** the current catalog of the connection
+: **Type:** string. **Default:** the current schema of the connection
 
   The dataset in which to locate unqualified table names.
 
   This is more easily accessible through ADBC's current schema option.
+
+`bigquery.query.default_project_id`
+: **Type:** string. **Default:** the current catalog of the connection
+
+  The project in which to locate unqualified table names.
+
+  This is more easily accessible through ADBC's current catalog option.
 
 `bigquery.query.destination_table`
 : **Type:** string. **Default:** create a temporary table
@@ -1337,10 +1356,20 @@ The BigQuery driver supports using the [Storage Write API](https://docs.cloud.go
 
   Whether the query uses positional (`?`) or named (`@p`) parameters. A query cannot mix both kinds.
 
-`bigquery.query.prefetch_concurrency`
-: **Type:** integer. **Default:** 10
+`bigquery.query.partitions.max_streams`
+: **Type:** integer. **Default:** 4
 
-  This option currently has no effect (unless you set it to 0, which will cause the reader to hang).
+  The number of Storage Read API streams that `ExecutePartitions` asks for.
+
+`bigquery.query.partitions.target_rows_per_stream`
+: **Type:** integer. **Default:** 0 (always ask for `bigquery.query.partitions.max_streams` streams)
+
+  If positive, `ExecutePartitions` asks for about one stream for each this many rows of the result, up to `bigquery.query.partitions.max_streams` streams.
+
+`bigquery.query.prefetch_concurrency`
+: **Type:** integer (>= 1). **Default:** 10
+
+  This option currently has no effect. Values less than 1 are rejected with `INVALID_ARGUMENT`.
 
 `bigquery.query.priority`
 : **Values:** `BATCH`, `INTERACTIVE`. **Default:** `INTERACTIVE`
@@ -1348,9 +1377,9 @@ The BigQuery driver supports using the [Storage Write API](https://docs.cloud.go
   The priority with which to schedule the query. For more information, see the [BigQuery documentation](https://cloud.google.com/bigquery/querying-data#batchqueries).
 
 `bigquery.query.result_buffer_size`
-: **Type:** integer. **Default:** 200
+: **Type:** integer (1 to 1048576). **Default:** 200
 
-  The maximum number of Arrow record batches to buffer in memory.
+  The maximum number of Arrow record batches to buffer in memory. Must be between 1 and 1048576 (inclusive); values outside this range are rejected with `INVALID_ARGUMENT`.
 
 `bigquery.query.results_format`
 : **Values:** `arrow`, `struct_encoding`, `QUERY_RESULTS_FORMAT_UNSPECIFIED` (case-insensitive). **Default:** `arrow`
@@ -1380,6 +1409,7 @@ The BigQuery driver supports using the [Storage Write API](https://docs.cloud.go
 
 To see documentation for previous versions of this driver, see the following:
 
+- [v1.16.0](./v1.16.0.md)
 - [v1.15.0](./v1.15.0.md)
 - [v1.14.1](./v1.14.1.md)
 - [v1.14.0](./v1.14.0.md)
