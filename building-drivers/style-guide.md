@@ -128,6 +128,20 @@ Rationale: ADBC driver managers generally can infer the driver name from the URI
 - JSON should use `arrow.json`.
 - UUID should use `arrow.uuid`.
 - Variant types (and similar types, like Redshift's SUPER type) should use `arrow.parquet.variant`.
+- Vendor-specific data types without an Arrow representation should use `arrow.opaque`. Examples: HLLSKETCH and TIMETZ in Amazon Redshift.
+
+(style.behavior.metadata)=
+### Metadata
+
+Guidelines for the result of GetObjects, and for vendor and XDBC information in the field metadata of result sets.
+
+[{anchor}`§ <style.behavior.metadata.consistency>`] Be generally consistent with the conventions of vendor-official JDBC/ODBC drivers where possible, though note other rules in this section.
+
+[{anchor}`§ <style.behavior.metadata.xdbc.data-type>`] `xdbc_data_type` in GetObjects should use the XDBC data type codes defined by Flight SQL's [`XdbcDataType` enum](https://github.com/apache/arrow/blob/01d328b7732a29acb94e9b79e89d5ef719d11db0/format/FlightSql.proto#L989-L1018). If not defined there, prefer to use a type code defined by JDBC/ODBC (please contribute this back to the Flight SQL standard), or a vendor-specific code. `xdbc_sql_data_type` may contain a vendor-specific type code. Do not use values such as IDs for Arrow data types defined by Arrow libraries.
+
+[{anchor}`§ <style.behavior.metadata.xdbc.type-name>`] `xdbc_type_name` in GetObjects should reflect the database's own spelling and casing of the type name, e.g. for Microsoft SQL Server, use lowercase names. It should omit modifiers, like decimal precision or autoincrement.
+
+[{anchor}`§ <style.behavior.metadata.vendor-type>`] `VENDOR:type` field metadata in result set schemas should be consistent with `xdbc_type_name`.
 
 (style.testing)=
 ## Testing Conventions
