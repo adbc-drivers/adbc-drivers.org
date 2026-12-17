@@ -21,6 +21,7 @@
 :maxdepth: 1
 :hidden:
 
+driver-maturity.md
 style-guide.md
 build-system.md
 shared-library-requirements.md
@@ -355,13 +356,9 @@ The author of the driver is the primary owner of the repository and has administ
 
 ### When is a driver ready for release?
 
-There is no hard requirement for a driver to be "ready", but generally:
-
-- It should support Linux, macOS, and Windows.
-- It should support a minimum baseline of functionality: querying, bulk ingest, and basic metadata operations (GetObjects).
-- It should run the standard validation suite and ensure the minimum functionality passes.
-
-Drivers that do not quite meet these requirements but want to make an initial release for testing can make a prerelease by tagging with an appropriate version number (e.g. `v0.1.0-alpha.1`).
+See [Driver Maturity](driver-maturity.md) for the feature requirements for a
+prerelease and a first full release, including platform support, functionality,
+and validation.
 
 ### After I build my driver, how does it become available with dbc?
 
