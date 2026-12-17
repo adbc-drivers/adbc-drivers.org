@@ -17,6 +17,13 @@
 
 # Changelog for Kinetica Driver
 
+## v7.2.3 (2026-12-17)
+
+### Bug Fixes
+
+- Send a unique `ksessionid` header per connection so load balancers configured to use it can keep requests on one server
+- Correct the documented default of `kinetica.max_retries` to `3`
+
 ## v7.2.2 (2026-12-02)
 
 ### New Features
