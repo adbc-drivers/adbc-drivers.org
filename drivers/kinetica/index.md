@@ -22,11 +22,12 @@
 :hidden:
 
 Changelog <changelog.md>
+v7.2.3 <v7.2.3.md>
 v7.2.2 <v7.2.2.md>
 v7.2.1 <v7.2.1.md>
 :::
 
-[{badge-primary}`Driver Version|7.2.2`](v7.2.2.md "Permalink") {badge-secondary}`Release Date|2026-12-02` {badge-success}`Tested With|Kinetica 7.2`
+[{badge-primary}`Driver Version|7.2.3`](v7.2.3.md "Permalink") {badge-secondary}`Release Date|2026-12-17` {badge-success}`Tested With|Kinetica 7.2`
 
 This driver provides access to [Kinetica][kinetica], a GPU-accelerated
 database for real-time analytics.  It is developed by Kinetica DB, Inc.; the
@@ -89,6 +90,10 @@ conn = dbapi.connect(
     db_kwargs={"username": "admin", "password": "..."},
 )
 ```
+
+Every connection sends a `ksessionid` header with a value of its own.  A load
+balancer that keys on it keeps the connection's requests on one server, which
+is where its session and its `#name` temp tables are.
 
 Kinetica's own options are named `kinetica.*`; see [Options](#options).
 
@@ -1092,7 +1097,7 @@ boolean takes `true` or `false`.
   Set on the database.
 
 `kinetica.max_retries`
-: **Type:** integer. **Default:** `5`
+: **Type:** integer. **Default:** `3`
 
   How many times a request is sent again: one that failed on the wire, or one a cluster that is just back online refused while it was still starting.
 
@@ -1444,6 +1449,7 @@ This driver was tested on:
 
 To see documentation for previous versions of this driver, see the following:
 
+- [v7.2.2](./v7.2.2.md)
 - [v7.2.1](./v7.2.1.md)
 
 [^1]: Kinetica returns a DATE computed from constants as a string
