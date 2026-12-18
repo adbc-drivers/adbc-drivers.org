@@ -17,6 +17,27 @@
 
 # Changelog for BigQuery Driver
 
+## v1.17.0 (2026-12-17)
+
+### New Features
+
+- Support setting integer options through `SetOption`
+- Add options for a caller's access token and an impersonation subject
+- Implement `ExecutePartitions` and `ReadPartition`
+
+### Bug Fixes
+
+- Default the expected JSON credential type to `service_account`
+- Limit credential files to 1 MiB and reject non-regular files
+- Use TLS by default for custom storage endpoints
+- Prevent deadlocks when streaming parameterized query results and validate buffer options
+- Sanitize URLs in ADBC errors and debug logs
+- Propagate BigQuery Arrow iterator errors
+- Reject empty or mismatched JSON credentials and consistently apply authentication options
+- Avoid echoing credentials in URI and credential file errors
+- Make sensitive authentication options write-only in `GetOption`
+- Resolve target catalogs consistently across bulk ingest and catalog switching
+
 ## v1.16.0 (2026-12-08)
 
 ### New Features
