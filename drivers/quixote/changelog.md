@@ -17,6 +17,28 @@
 
 # Changelog for Quixote Driver
 
+## v0.6.0 (2026-12-28)
+
+This release fixes queries that gave wrong results in v0.5.1 without an error, so we recommend it to everyone. See [Quixote's changelog](https://quixote.sh/changelog/) for everything in Quixote 0.6.0, including changes that can affect existing queries.
+
+### New Features
+
+- Support `WITH RECURSIVE`, `MERGE INTO`, `LATERAL`, `unnest`, and lists, structs, and maps
+- Support window frames (`ROWS`, `RANGE`, `GROUPS`), as-of joins, and joins without an equality condition
+- Add many aggregates and functions, including `median`, quantiles, `string_agg`, `strftime`, and `time_bucket`
+- Read more Parquet types and encodings, including Brotli, `INT96`, and millisecond and nanosecond timestamps
+- Allow bulk ingest of data whose columns differ from the table only in nullability or metadata
+- Allow parameters after `LIMIT`, `OFFSET`, and `FETCH FIRST`
+- Use much less memory for queries over Parquet, and run many queries faster
+
+### Bug Fixes
+
+- Match columns by name, not by position, when one query reads several bound Parquet paths
+- Fix bulk ingest in `replace` mode losing a table's rows after a failed ingest
+- Fix a crash when a connection is released before its statements
+- Fix wrong results from integer division on `UBIGINT` columns
+- Return an error, not a wrong number, when an integer overflows
+
 ## v0.5.1 (2026-12-16)
 
 - Initial release
