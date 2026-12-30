@@ -17,6 +17,19 @@
 
 # Changelog for Quixote Driver
 
+## v0.7.0 (2026-12-30)
+
+See [Quixote's changelog](https://quixote.sh/changelog/) for the full list of changes and upgrade guidance.
+
+### New Features
+
+- Add SQL support for time zones, moving medians, and vectors
+- Support Unicode case conversion in `upper`, `lower`, and `initcap`
+
+### Bug Fixes
+
+- Fix `regexp_replace` silently ignoring the `i`, `s`, and `l` options
+
 ## v0.6.0 (2026-12-28)
 
 This release fixes queries that gave wrong results in v0.5.1 without an error, so we recommend it to everyone. See [Quixote's changelog](https://quixote.sh/changelog/) for everything in Quixote 0.6.0, including changes that can affect existing queries.
