@@ -17,6 +17,25 @@
 
 # Changelog for Quixote Driver
 
+## v0.8.0 (2026-12-31)
+
+This release also includes the changes from Quixote 0.7.1 and 0.7.2, which were not published as driver releases. See [Quixote's changelog](https://quixote.sh/changelog/) for the full list of changes and upgrade guidance.
+
+### Breaking Changes
+
+- Read `timedelta` columns in Parquet files as `INTERVAL` (Arrow `duration`) instead of integers; use `epoch(x)` to get seconds
+- Return an error from `COPY ... TO` when the file name promises a format other than the one written, such as `result.csv`
+
+### New Features
+
+- Support subtracting one time from another, and comparing, sorting, and aggregating the resulting intervals
+- Support Arrow `duration` parameters
+- Add list comprehensions, `list_transform`, `list_filter`, and many other list functions
+- Read Parquet files whose columns differ with `union_by_name => true`
+- Add `map_contains` and `round_even`
+- Run range joins, distinct counts, and queries over many Parquet files or nested columns faster
+- Use less memory for `GROUP BY` and `DISTINCT` on widely spaced integers
+
 ## v0.7.0 (2026-12-30)
 
 See [Quixote's changelog](https://quixote.sh/changelog/) for the full list of changes and upgrade guidance.

@@ -22,12 +22,13 @@
 :hidden:
 
 Changelog <changelog.md>
+v0.8.0 <v0.8.0.md>
 v0.7.0 <v0.7.0.md>
 v0.6.0 <v0.6.0.md>
 v0.5.1 <v0.5.1.md>
 :::
 
-[{badge-primary}`Driver Version|0.7.0`](v0.7.0.md "Permalink") {badge-secondary}`Release Date|2026-12-30` {badge-success}`Tested With|Quixote 0.7`
+[{badge-primary}`Driver Version|0.8.0`](v0.8.0.md "Permalink") {badge-secondary}`Release Date|2026-12-31` {badge-success}`Tested With|Quixote 0.8`
 
 This driver provides access to [Quixote][quixote], an embedded query engine for Apache Arrow and Parquet.  It is developed by Kenn Software, Inc.  The source code can be found at [Quixote](https://github.com/kenn-io/quixote/tree/main/src/adbc).  The ADBC Driver Foundry distributes precompiled binaries of the upstream sources for Linux, macOS, and Windows.
 
@@ -926,12 +927,13 @@ TIMESTAMP(6) WITH TIME ZONE
 
 This driver was tested on:
 
-- Quixote `0.7.0`
+- Quixote `0.8.0`
 
 ## Previous Versions
 
 To see documentation for previous versions of this driver, see the following:
 
+- [v0.7.0](./v0.7.0.md)
 - [v0.6.0](./v0.6.0.md)
 - [v0.5.1](./v0.5.1.md)
 
